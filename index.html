@@ -200,6 +200,13 @@ ul.ess li{margin:6px 0;line-height:1.45}ul.ess .yr{display:inline-block;backgrou
 .km-m{margin-top:10px!important;color:var(--red)}.km-lex{font-size:13.5px!important;color:var(--mut)}
 @media(max-width:760px){.km{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.km-l path,.km-t{animation:none;stroke-dashoffset:0}}
+.hx{display:grid;grid-template-columns:1fr auto 1fr;gap:14px;align-items:center}@media(max-width:760px){.hx{grid-template-columns:1fr}.hx-arrow{transform:rotate(90deg)}}
+.hx-lab{margin:0 0 6px;font-weight:800;font-size:14px;color:var(--mut)}
+.hx-code{background:#1d2040;border-radius:16px;padding:14px;display:grid;gap:8px}.hx-code code{color:#ffd38a;font:600 14px ui-monospace,Consolas,monospace;background:none}
+.hx-arrow{display:flex;flex-direction:column;align-items:center;font-size:34px;font-weight:900;color:var(--red);line-height:1}.hx-arrow span{font-size:13px;font-weight:800;margin-bottom:4px;white-space:nowrap}
+.hx-page{border:2px solid var(--line);border-radius:16px;overflow:hidden;background:#fff;color:#1d2040;padding-bottom:12px}
+.h-bar2{display:flex;align-items:center;gap:5px;background:#ffc83d;padding:6px 10px;margin-bottom:6px}.h-bar2 i{width:9px;height:9px;border-radius:50%;background:#fff}.h-bar2 span{margin-left:8px;font-size:12px;background:#fff;border-radius:999px;padding:1px 10px}
+.hx-page h3{font-size:24px;margin:8px 14px}.hx-page p{margin:6px 14px}.hx-page svg{display:block;width:200px;height:auto;margin:8px 14px}.hx-page a{display:block;margin:6px 14px;color:#2b4cd8;text-decoration:underline}
 .hp-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;perspective:1000px}
 .hp-card{position:relative;height:230px;border:0;padding:0;background:none;cursor:pointer;font:inherit;transform-style:preserve-3d;transition:transform .7s cubic-bezier(.3,1.4,.5,1)}
 .hp-card[aria-pressed=true]{transform:rotateY(180deg)}
@@ -750,6 +757,16 @@ nav.tabs a[href="#bilan"]{margin-left:auto;color:var(--red)}
     <p class="def">Le Web fonctionne sur le principe <b>client / serveur</b> : ton navigateur demande une page, un serveur la lui envoie. Suis les étapes.</p>
     <div class="wsbox"><div id="wsSteps"></div><div id="wsScene"></div><p id="wsTxt"></p><div class="navb"><button class="btn" id="wsPrev">Étape précédente</button><button class="btn pri" id="wsNext">Étape suivante</button></div></div>
     <div class="wnotions"><div><b>URL</b>L'adresse d'une page web.</div><div><b>HTTP / HTTPS</b>Le protocole du Web ; le S veut dire sécurisé (chiffré).</div><div><b>HTML</b>Le langage dans lequel les pages sont écrites.</div><div><b>Navigateur</b>Le logiciel qui demande et affiche les pages.</div></div>
+    </div><div class="slide"><h4 class="sub iw-h">Le langage HTML : ce que lit ton navigateur</h4>
+    <p class="def">Les pages web sont écrites dans un langage : le <b>HTML</b>. Le serveur envoie ce texte codé ; ton <b>navigateur</b> le <b>lit</b> et le transforme en une page agréable à regarder pour l'œil humain. Tu n'as pas besoin de savoir le lire : c'est le travail du navigateur.</p>
+    <div class="hx"><div><p class="hx-lab">Ce que reçoit le navigateur (HTML)</p><div class="hx-code">
+      <code>&lt;h1&gt;Club robotique&lt;/h1&gt;</code><code>&lt;p&gt;Rendez-vous le mardi à 12 h 30.&lt;/p&gt;</code><code>&lt;img src="robot.png"&gt;</code><code>&lt;a href="inscription.html"&gt;Je m'inscris&lt;/a&gt;</code></div></div>
+     <div class="hx-arrow" aria-hidden="true"><span>le navigateur lit</span>→</div>
+     <div><p class="hx-lab">Ce que tu vois à l'écran</p><div class="hx-page"><div class="h-bar2"><i></i><i></i><i></i><span>https://lycee.fr/club.html</span></div>
+      <h3>Club robotique</h3><p>Rendez-vous le mardi à 12 h 30.</p>
+      <svg viewBox="0 0 200 80" aria-label="image d'un robot"><rect width="200" height="80" rx="10" fill="#dbe4ff"/><rect x="80" y="18" width="40" height="34" rx="8" fill="#5b5bf6"/><circle cx="92" cy="34" r="5" fill="#fff"/><circle cx="108" cy="34" r="5" fill="#fff"/><path d="M100 18v-8" stroke="#5b5bf6" stroke-width="3"/><circle cx="100" cy="8" r="4" fill="#e83e67"/><rect x="86" y="54" width="28" height="18" rx="4" fill="#7c4dff"/></svg>
+      <a href="#" onclick="return false">Je m'inscris</a></div></div></div>
+    <p class="iw-trap" style="margin-top:14px"><b>À retenir :</b> le langage des pages web, c'est le <b>HTML</b>. Le <b>navigateur</b> (Firefox, Chrome, Safari…) lit le HTML et affiche la page.</p>
     </div><div class="slide lq" data-l="c3"></div></div>
   </article>
 
