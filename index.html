@@ -113,7 +113,18 @@ input[type=text],input[type=search]{font:inherit;font-size:16px;padding:10px 12p
 .ln{flex:none;width:40px;height:40px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font-size:20px}
 .def{font-size:17px;max-width:75ch}
 .flow{display:flex;flex-wrap:wrap;align-items:stretch;gap:8px;margin:16px 0 8px}
-.fbox{flex:1 1 150px;border:2px solid var(--ink);border-radius:14px;padding:10px 14px;background:var(--bg)}
+.fbox{flex:1 1 150px;border:0;border-radius:16px;padding:10px 14px;background:var(--fb,var(--soft));border-top:5px solid var(--fc,var(--ink))}
+.fbox.f0{--fc:#e83e67;--fb:light-dark(#fde8ee,#3a1622)}.fbox.f1{--fc:#7c4dff;--fb:light-dark(#efe9ff,#271c4d)}.fbox.f2{--fc:#e0a800;--fb:light-dark(#fff5d6,#3a2f10)}.fbox.f3{--fc:#10b38a;--fb:light-dark(#e2f7f1,#11302b)}
+.fbox.f0 small{color:#e83e67}.fbox.f1 small{color:#7c4dff}.fbox.f2 small{color:#b88700}.fbox.f3 small{color:#0c8f6e}
+.cm-scene{margin:14px 0 4px;border-radius:20px;overflow:hidden;box-shadow:var(--shadow)}.cm-scene svg{display:block;width:100%;height:auto}
+.cm-t{font:800 16px Inter,system-ui,sans-serif;fill:#1d2040}.cm-b{font:900 15px Inter,system-ui,sans-serif;fill:#fff}
+.cm-go{animation:cmGo 3.2s ease-in-out infinite}@keyframes cmGo{0%{transform:translateX(0);opacity:0}8%{opacity:1}55%{transform:translateX(var(--d));opacity:1}62%,100%{transform:translateX(var(--d));opacity:0}}
+.cm-back{animation:cmBack 3.2s ease-in-out infinite}@keyframes cmBack{0%,55%{transform:translateX(0);opacity:0}62%{opacity:1}96%{transform:translateX(calc(var(--d) * -1));opacity:1}100%{opacity:0;transform:translateX(calc(var(--d) * -1))}}
+.cm-flow{stroke-dasharray:14 12;animation:iwLane 1s linear infinite}
+.cm-puff{animation:cmPuff 2.4s ease-out infinite}@keyframes cmPuff{from{transform:translateY(0) scale(.6);opacity:.9}to{transform:translateY(-40px) scale(1.4);opacity:0}}
+.cm-wave{animation:cmWave 1.8s ease-out infinite;transform-box:fill-box;transform-origin:left center}@keyframes cmWave{from{opacity:.9;transform:scale(.4)}to{opacity:0;transform:scale(1.6)}}
+.cm-no{animation:pulse2 1.2s infinite}
+@media(prefers-reduced-motion:reduce){.cm-go,.cm-back,.cm-flow,.cm-puff,.cm-wave{animation:none}}
 .fbox small{display:block;color:var(--red);font-weight:700;font-size:13px}
 .fbox b{display:block;font-size:16px;line-height:1.3;margin-top:2px}
 .arr{align-self:center;font-size:26px;font-weight:800;color:var(--blue)}
@@ -129,6 +140,113 @@ input[type=text],input[type=search]{font:inherit;font-size:16px;padding:10px 12p
 .fig.arpa{min-height:300px;border-radius:16px;background:var(--soft)}
 .aside{margin-top:20px;background:var(--soft);border-left:6px solid var(--blue);border-radius:0 14px 14px 0;padding:14px 18px}
 .aside h4{margin:0 0 6px;font-size:18px}.aside p{margin:0}
+.gs{display:grid;gap:12px}
+.gs-q{border-radius:18px;padding:14px 16px;background:var(--card);box-shadow:var(--shadow);border-left:6px solid var(--gc)}
+.gs-q h5{margin:0 0 8px;font-size:16.5px}.gs-row{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.gs-q input[type=range]{flex:1;min-width:200px;accent-color:var(--gc);height:28px}
+.gs-g{flex:none;min-width:70px;text-align:center;font-weight:900;font-size:26px;color:var(--gc)}
+.gs-bar{position:relative;height:30px;border-radius:999px;background:var(--soft);overflow:hidden;margin-top:10px}
+.gs-bar i{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:999px;background:var(--gc);transition:width 1.4s cubic-bezier(.2,.9,.3,1)}
+.gs-bar s{position:absolute;top:-2px;bottom:-2px;width:4px;margin-left:-2px;background:#1d2040;border-radius:2px;text-decoration:none}
+.gs-bar span{position:absolute;right:12px;top:50%;transform:translateY(-50%);font-weight:900;font-size:14px;color:#1d2040}
+.gs-r{margin:8px 0 0;font-size:15px}.gs-r b{color:var(--gc)}.gs-st{color:#e0a800;font-size:20px;letter-spacing:2px}
+.gs-tot{font-weight:900;font-size:18px;text-align:center;margin:14px 0 4px;color:var(--blue)}
+.kc div{border-left:0!important;border-radius:18px;padding:12px 16px;color:#fff;background:linear-gradient(135deg,#2b4cd8,#5b5bf6)}.kc div:nth-child(2){background:linear-gradient(135deg,#0c7f6a,#2bc7c0)}.kc div:nth-child(3){background:linear-gradient(135deg,#e83e67,#ff7a59)}
+.kc b{font-variant-numeric:tabular-nums}.kc span{color:#fff!important;opacity:.95}
+.pc-wrap{margin-top:14px;border-radius:20px;overflow:hidden;box-shadow:var(--shadow);background:linear-gradient(180deg,#0a2a6b,#06194a)}.pc-wrap svg{display:block;width:100%;height:auto}
+.pc-ctl{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:10px}.pc-dots{margin-left:auto;display:flex;gap:6px}.pc-dots i{width:12px;height:12px;border-radius:50%;background:var(--line)}.pc-dots i.on{background:var(--red)}
+.pc-layer{transition:transform .9s cubic-bezier(.5,0,.3,1),opacity .9s}.pc-layer.off{transform:translateX(-1100px);opacity:0}
+.pc-light{stroke-dasharray:40 60;animation:pcL 1.1s linear infinite}@keyframes pcL{to{stroke-dashoffset:-100}}
+@media(prefers-reduced-motion:reduce){.pc-layer,.gs-bar i{transition:none}.pc-light{animation:none}}
+/* v10 : couleurs des activités */
+.q .opts{counter-reset:op}.q .opt{display:flex;align-items:center;gap:12px;background:var(--card);border:2px solid var(--line);box-shadow:0 2px 0 var(--line)}
+.q .opt::before{counter-increment:op;content:counter(op,upper-alpha);flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:14px;color:#fff;background:var(--lc,#5b5bf6)}
+.q .opt:hover{border-color:var(--lc,#5b5bf6);transform:translateX(3px)}
+.q .opt.good{background:var(--okbg);border-color:var(--ok)}.q .opt.good::before{content:"✓";background:var(--ok)}
+.q .opt.bad{background:var(--kobg);border-color:var(--red)}.q .opt.bad::before{content:"✗";background:var(--red)}
+.q .opt.good{animation:binOk .5s}
+#c1{--lc:#7c4dff}#c2{--lc:#3a3fb8}#c3{--lc:#e83e67}#c4{--lc:#0c9a76}#c5{--lc:#2b8cff}#c6{--lc:#b23cd0}
+.lqhead b{color:var(--lc,var(--ink))}
+.dpool{background:linear-gradient(135deg,light-dark(#efe9ff,#221a44),light-dark(#e3f0ff,#13213d))}
+.dzones .dzone{border:0;background:var(--card);box-shadow:var(--shadow);border-top:6px solid var(--zc);position:relative;padding-top:14px}
+.dzones .dzone:nth-child(5n+1){--zc:#e83e67}.dzones .dzone:nth-child(5n+2){--zc:#7c4dff}.dzones .dzone:nth-child(5n+3){--zc:#e0a800}.dzones .dzone:nth-child(5n+4){--zc:#10b38a}.dzones .dzone:nth-child(5n+5){--zc:#2b8cff}
+.dzones .dzone .dslot{border:2px dashed color-mix(in srgb,var(--zc) 55%,transparent);background:color-mix(in srgb,var(--zc) 8%,var(--card))}
+.dzones .dzone .dslot:empty::after{content:"Dépose ici";font-size:13px;font-weight:700;color:var(--zc);opacity:.8}
+.dzones .dzone.hover{background:color-mix(in srgb,var(--zc) 14%,var(--card));transform:scale(1.03)}
+.dzones .dzone.full{background:var(--okbg);border-top-color:var(--ok);animation:binOk .5s}
+.dzones .dzone.full .dslot{border-style:solid;border-color:var(--ok);background:transparent}
+.dzones .dzone{transition:transform .15s,background .15s}
+ul.ess li{margin:6px 0;line-height:1.45}ul.ess .yr{display:inline-block;background:linear-gradient(135deg,#ff7a59,#e83e67);color:#fff;font-weight:900;border-radius:999px;padding:0 8px;font-size:.92em}
+.actb{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 12px;padding:8px 14px;border-radius:14px;background:light-dark(#fff3d6,#3a2f10);border:2px dashed #ffc83d;font-size:14.5px;font-weight:600}
+.actb span{flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:#ffc83d;color:#1d2040;font-weight:900}
+.actb i{font-style:normal;color:var(--mut);font-weight:500;font-size:13px}
+.actb.ok{background:var(--okbg);border:2px solid var(--ok);color:var(--ok)}.actb.ok span{background:var(--ok);color:#fff}
+.actb.pop{animation:binOk .6s}
+#lDots button.isact{width:14px;height:14px;border-radius:4px;transform:rotate(45deg)}#lDots button.ato{background:#ffc83d}#lDots button.adone{background:var(--ok)}#lDots button.on.isact{transform:none;width:28px;border-radius:6px}
+.actmiss{display:flex;flex-direction:column;gap:8px;align-items:flex-start;padding:12px 16px;border-radius:16px;background:light-dark(#fff3d6,#3a2f10);border:2px dashed #ffc83d}
+.vthumb{position:relative;display:block;aspect-ratio:16/9;overflow:hidden;border-radius:20px 20px 0 0}.vthumb>svg{display:block;width:100%;height:100%;transition:transform .4s}
+.vthumb:hover>svg{transform:scale(1.05)}
+.vplay{position:absolute;right:14px;bottom:10px;width:52px;height:52px;border-radius:50%;background:rgba(255,255,255,.95);color:#e83e67;display:grid;place-items:center;box-shadow:0 8px 24px rgba(0,0,0,.3);transition:transform .2s}
+.vplay svg{width:30px;height:30px;margin-left:4px}.vthumb:hover .vplay{transform:scale(1.12)}
+.vlab{position:absolute;left:12px;bottom:10px;background:rgba(29,32,64,.8);color:#fff;font-weight:800;font-size:13px;border-radius:999px;padding:4px 12px}
+#vids .card:has(.vthumb) .vhead{border-radius:0}
+.km{display:grid;grid-template-columns:minmax(220px,.9fr) 1.1fr;gap:18px;margin-top:16px;padding:16px;border-radius:22px;background:linear-gradient(135deg,light-dark(#e6ecff,#141c3d),light-dark(#f4e9ff,#24173d));box-shadow:var(--shadow)}
+.km-prev .vlab{top:10px;bottom:auto}
+.km-prev{position:relative;display:block;border-radius:16px;overflow:hidden;align-self:start}.km-prev svg{display:block;width:100%;height:auto;transition:transform .4s}.km-prev:hover svg{transform:scale(1.04)}
+.km-l path{stroke-dasharray:240;stroke-dashoffset:240;animation:kmDraw 4s ease-out infinite}.km-l path:nth-child(2){animation-delay:.5s}.km-l path:nth-child(3){animation-delay:1s}.km-l path:nth-child(4){animation-delay:1.5s}.km-l path:nth-child(5){animation-delay:2s}
+@keyframes kmDraw{0%{stroke-dashoffset:240}50%,100%{stroke-dashoffset:0}}
+.km-t{animation:kmT 4s ease-out infinite}@keyframes kmT{0%{width:0}50%,100%{width:340px}}
+.km-txt h5{margin:0 0 6px;font-size:19px;color:var(--blue)}.km-txt p{margin:0 0 8px;font-size:15px}.km-txt ol{margin:0 0 8px;padding-left:22px;font-size:15px}.km-txt li{margin:4px 0}
+.km-m{margin-top:10px!important;color:var(--red)}.km-lex{font-size:13.5px!important;color:var(--mut)}
+@media(max-width:760px){.km{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.km-l path,.km-t{animation:none;stroke-dashoffset:0}}
+.hp-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;perspective:1000px}
+.hp-card{position:relative;height:230px;border:0;padding:0;background:none;cursor:pointer;font:inherit;transform-style:preserve-3d;transition:transform .7s cubic-bezier(.3,1.4,.5,1)}
+.hp-card[aria-pressed=true]{transform:rotateY(180deg)}
+.hp-f,.hp-b{position:absolute;inset:0;border-radius:22px;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:16px;color:#fff;text-align:center;box-shadow:0 10px 24px rgba(29,32,64,.2)}
+.hp-f svg{width:84px;height:84px}.hp-f b{font-size:21px}.hp-f small{font-size:12.5px;opacity:.85;font-weight:700;border:1.5px solid rgba(255,255,255,.6);border-radius:999px;padding:3px 10px;margin-top:4px}
+.c1 .hp-f{background:linear-gradient(135deg,#2b4cd8,#5b5bf6)}.c2 .hp-f{background:linear-gradient(135deg,#0c7f6a,#2bc7c0)}.c3 .hp-f{background:linear-gradient(135deg,#ff7a59,#e83e67 60%,#b23cd0)}
+.hp-b{transform:rotateY(180deg);background:var(--card);color:var(--ink);font-size:14.5px;line-height:1.45;border:3px solid var(--hc)}
+.c1{--hc:#5b5bf6}.c2{--hc:#14b38f}.c3{--hc:#e83e67}
+.hp-b em{font-style:normal;font-weight:900;font-size:20px;color:var(--hc)}
+.hp-v{font-style:normal;font-weight:900;font-size:13px;border-radius:999px;padding:4px 12px;margin-top:4px}.hp-v.no{background:var(--kobg);color:var(--red)}.hp-v.yes{background:var(--okbg);color:var(--ok)}
+.hp-card:not([aria-pressed=true]) .hp-f{animation:hpWig 3s ease-in-out infinite}.c2:not([aria-pressed=true]) .hp-f{animation-delay:.4s}.c3:not([aria-pressed=true]) .hp-f{animation-delay:.8s}
+@keyframes hpWig{0%,88%,100%{transform:none}92%{transform:rotate(-2deg)}96%{transform:rotate(2deg)}}
+.hp-quote{display:flex;gap:14px;align-items:center;margin-top:16px;padding:14px 18px;border-radius:18px;background:linear-gradient(135deg,light-dark(#fff3d6,#3a2f10),light-dark(#fde8ee,#3a1622));animation:cardIn .5s}
+.hp-quote span{flex:none;font-weight:900;font-size:26px;color:#e83e67}.hp-quote p{margin:0;font-size:15.5px}
+.hp-ret{margin:12px 0 0;padding:12px 16px;border-radius:14px;background:var(--okbg);border-left:6px solid var(--ok);font-size:16px;animation:cardIn .5s}
+@media(max-width:700px){.hp-cards{grid-template-columns:1fr}.hp-card{height:200px}}
+@media(prefers-reduced-motion:reduce){.hp-card{transition:none}.hp-f{animation:none!important}}
+.iw-duo{display:grid;grid-template-columns:1fr auto 1fr;gap:14px;align-items:stretch;margin-bottom:22px}
+.iw-card{position:relative;border-radius:22px;padding:18px 20px 18px 112px;color:#fff;min-height:150px;overflow:hidden;box-shadow:0 10px 26px rgba(29,32,64,.18)}
+.iw-card.inet{background:linear-gradient(135deg,#0c7f6a,#14b38f 55%,#2bc7c0)}.iw-card.web{background:linear-gradient(135deg,#e83e67,#b23cd0 55%,#7c4dff)}
+.iw-card svg{position:absolute;left:18px;top:50%;width:80px;height:80px;margin-top:-40px}
+.iw-card b{display:block;font-size:30px;line-height:1.1;margin:4px 0 6px}.iw-card p{margin:0;font-size:15.5px;line-height:1.45;opacity:.96}.iw-card strong{color:#ffe08a}
+.iw-tag{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;background:rgba(255,255,255,.22);border-radius:999px;padding:3px 10px}
+.iw-vs{align-self:center;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;font-size:30px;font-weight:900;background:#ffc83d;color:#1d2040;box-shadow:0 6px 16px rgba(255,200,61,.5)}
+.iw-h{margin-top:4px}
+.iw-svc .chip{display:flex;align-items:center;justify-content:center;gap:8px;border:2px solid transparent;background:var(--card);box-shadow:var(--shadow);border-radius:16px}
+.iw-svc .chip i{flex:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;color:#fff;font-style:normal;font-weight:900;font-size:12px;background:var(--c)}
+.iw-svc .chip[aria-pressed=true]{border-color:var(--c);background:color-mix(in srgb,var(--c) 14%,var(--card));transform:translateY(-2px)}
+.iw-scene{margin-top:12px;border-radius:20px;overflow:hidden;box-shadow:var(--shadow)}.iw-scene svg{display:block;width:100%;height:auto}
+.iw-lb{font:800 17px Inter,system-ui,sans-serif;fill:#1d2040}.iw-ug{font:700 13px Inter,system-ui,sans-serif;fill:#cfd3ff}.iw-ct{font:900 17px Inter,system-ui,sans-serif;fill:#fff}.iw-ic{font:900 11px Inter,system-ui,sans-serif;fill:#1d2040}
+.iw-lane{stroke:#ffc83d;stroke-width:4;stroke-dasharray:26 22;animation:iwLane 1s linear infinite}@keyframes iwLane{to{stroke-dashoffset:-48}}
+#iwCar{transform:translate(170px,172px)}#iwCar.go{animation:iwDrive 2.8s cubic-bezier(.45,.05,.4,1) forwards}
+@keyframes iwDrive{0%{transform:translate(170px,172px)}100%{transform:translate(800px,172px)}}
+#iwCar.go .iw-carIn{animation:iwBump .25s ease-in-out 10 alternate}@keyframes iwBump{to{transform:translateY(-3px)}}
+.iw-led circle{animation:blink .5s infinite alternate}
+.iw-info{margin-top:12px;border-radius:16px;padding:14px 16px;background:var(--soft);border-left:6px solid var(--c,#5b5bf6);font-size:16px;line-height:1.5}.iw-info b{color:var(--c,var(--ink))}
+.iw-grid{display:grid;grid-template-columns:minmax(120px,.7fr) 1fr 1fr;gap:8px}
+.iw-hd{border-radius:16px;padding:12px;text-align:center;color:#fff;font-weight:900;font-size:21px}.iw-hd.inet{background:linear-gradient(135deg,#0c7f6a,#2bc7c0)}.iw-hd.web{background:linear-gradient(135deg,#e83e67,#7c4dff)}
+.iw-k{display:flex;align-items:center;gap:10px;font-weight:800;font-size:15px;color:var(--ink)}.iw-k span{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#ffc83d;color:#1d2040;font-size:17px}
+.iw-c{border-radius:14px;padding:10px 14px;font-size:14.5px;line-height:1.4}.iw-c b{display:block;font-size:16px}.iw-c em{display:block;font-style:normal;font-weight:900;font-size:30px;line-height:1.05}
+.iw-c.inet{background:light-dark(#e2f7f1,#11302b)}.iw-c.inet b,.iw-c.inet em{color:light-dark(#0c7f6a,#4fe0bd)}
+.iw-c.web{background:light-dark(#fbe6f0,#3a1630)}.iw-c.web b,.iw-c.web em{color:light-dark(#c2307a,#ff8fc0)}
+.iw-mini{display:block;width:110px;height:auto;margin-bottom:4px}
+.iw-trap{margin:16px 0 0;padding:12px 16px;border-radius:14px;background:light-dark(#fff3d6,#3a2f10);border:2px dashed #ffc83d;font-size:15.5px}
+@media(max-width:760px){.iw-duo{grid-template-columns:1fr}.iw-vs{justify-self:center}.iw-card{padding-left:20px;padding-top:100px}.iw-card svg{top:16px;margin-top:0;width:70px;height:70px}
+ .iw-grid{grid-template-columns:1fr 1fr}.iw-grid>div:first-child{display:none}.iw-k{grid-column:1/-1;margin-top:6px}}
+@media(prefers-reduced-motion:reduce){.iw-lane,#iwCar.go,#iwCar.go .iw-carIn{animation:none}#iwCar.go{transform:translate(800px,172px)}}
 .layers{margin:18px 0}
 .layerlbl{font-weight:700;font-size:14px;color:var(--mut);margin-bottom:8px}
 .svc{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:8px}
@@ -142,7 +260,7 @@ table.cmp{border-collapse:collapse;width:100%;min-width:520px;font-size:15px;mar
 table.cmp th,table.cmp td{border-bottom:1px solid var(--line);padding:9px 10px;text-align:left;vertical-align:top}
 table.cmp thead th{font-size:16px;border-bottom:2px solid var(--ink)}table.cmp thead th:nth-child(3){color:var(--blue)}
 table.cmp tbody th{color:var(--mut);font-weight:700;width:22%}
-.netfig{min-width:600px;min-height:330px;border-radius:16px;background:var(--soft)}
+.netfig{min-width:600px;aspect-ratio:680/385;border-radius:18px;background:none}
 .journey{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:8px 2px 14px;position:relative}
 .jstop{flex:none;width:200px;scroll-snap-align:start;border:2px solid var(--line);border-radius:14px;padding:12px;background:var(--bg);position:relative}
 .jstop .n{width:34px;height:34px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-weight:800;margin-bottom:6px}
@@ -186,7 +304,7 @@ table.cmp tbody th{color:var(--mut);font-weight:700;width:22%}
 .faikey{font-size:14px;color:var(--mut);margin:8px 0 0}
 .sub{font-size:20px;margin:30px 0 8px}
 .worldfig{min-width:640px;min-height:0;aspect-ratio:1000/520;border-radius:16px;overflow:hidden}
-.worldfig .hot{cursor:pointer}.worldfig .hot:focus-visible circle{stroke:#5b5bf6;stroke-width:5}
+.worldfig .hot{cursor:pointer}.worldfig .hot circle{animation:hotP 1.6s ease-in-out infinite;transform-box:fill-box;transform-origin:center}@keyframes hotP{50%{transform:scale(1.15)}}.worldfig .hot:focus-visible circle{stroke:#5b5bf6;stroke-width:5}
 #worldBtns .chip[aria-pressed=true]{border-color:var(--red);background:var(--kobg)}
 .winfo{display:flex;gap:14px;align-items:flex-start;border:2px solid var(--ink);border-radius:16px;padding:16px;margin-top:12px;min-height:130px}
 .winfo .wn{flex:none;width:44px;height:44px;border-radius:50%;background:#ffcf33;color:#1d2040;display:grid;place-items:center;font-weight:800;font-size:20px}
@@ -311,6 +429,11 @@ nav.tabs a[href="#bilan"]{margin-left:auto;color:var(--red)}
 .testme[aria-pressed=true]::after{display:none}
 .testme .tmi{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.22)}
 .testme[aria-pressed=false] .tmi svg{animation:tmBlink 2.4s ease-in-out infinite}
+@keyframes flashB{0%,100%{box-shadow:0 0 0 0 rgba(255,200,61,.9),0 6px 18px rgba(232,62,103,.35)}50%{box-shadow:0 0 0 9px rgba(255,200,61,0),0 6px 26px rgba(255,122,89,.7)}}
+.btn.flash{background:linear-gradient(135deg,#ff7a59,#e83e67 45%,#7c4dff)!important;background-size:200% 100%!important;color:#fff!important;border-color:transparent!important;animation:flashB 1.3s ease-in-out infinite,tmShift 3s linear infinite}
+.cnext{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:0 0 18px;padding:14px 18px;border-radius:18px;background:var(--soft)}.cnext p{margin:0;font-weight:700;flex:1;min-width:200px}
+.lqnext{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+@media(prefers-reduced-motion:reduce){.btn.flash{animation:none}}
 @keyframes tmGlow{0%,100%{box-shadow:0 8px 24px rgba(232,62,103,.35)}50%{box-shadow:0 8px 34px rgba(255,122,89,.75)}}
 @keyframes tmRing{0%{opacity:.8;transform:scale(.96)}100%{opacity:0;transform:scale(1.12)}}
 @keyframes tmShift{to{background-position:200% 0}}
@@ -441,6 +564,7 @@ nav.tabs a[href="#bilan"]{margin-left:auto;color:var(--red)}
 .mission{display:flex;align-items:center;gap:14px;margin-top:18px;padding:14px 16px;border-radius:18px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);color:#fff;max-width:620px;backdrop-filter:blur(6px)}
 .mission .mi{flex:none;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:#ffc83d;color:#1d2040;animation:tmGlow 2.4s ease-in-out infinite}
 .mission .mi.open{background:#3fd9b0;animation:none}
+.savenote{display:flex;gap:12px;align-items:flex-start;margin-top:10px;padding:12px 16px;border-radius:16px;background:rgba(255,200,61,.16);border:1px solid rgba(255,200,61,.5);color:#fff;max-width:620px}.savenote svg{flex:none;width:26px;height:26px;color:#ffc83d;margin-top:2px}.savenote p{margin:0;font-size:14.5px;line-height:1.45}.savenote b{color:#ffe08a}
 .mission div{font-size:15px;line-height:1.4}.mission small{display:block;font-size:13px;opacity:.85;margin-top:4px}
 .mission .mbar{display:block;height:8px;border-radius:6px;background:rgba(255,255,255,.22);margin-top:8px;overflow:hidden}.mission .mbar i{display:block;height:100%;background:linear-gradient(90deg,#ffc83d,#ff7a59)}
 .mission .btn{margin-left:auto;background:#fff;color:#1d2040;border-color:#fff;flex:none}
@@ -487,7 +611,7 @@ nav.tabs a[href="#bilan"]{margin-left:auto;color:var(--red)}
 .wsmsg.req.go{animation:goR 1.6s ease-in-out infinite alternate}.wsmsg.rep.go{animation:goL 1.6s ease-in-out infinite alternate}
 @keyframes goR{from{transform:translateX(-30px)}to{transform:translateX(30px)}}@keyframes goL{from{transform:translateX(30px)}to{transform:translateX(-30px)}}
 .wsnet{font-size:12.5px;font-weight:700;color:var(--mut);border-top:3px dashed var(--red);padding-top:4px}
-#wsTxt{margin:12px 0 0;font-size:16.5px;min-height:4.5em}#wsTxt b{display:block;color:var(--blue);font-size:18px}
+#wsTxt{margin:12px 0 0;font-size:16.5px;min-height:4.5em}#wsTxt .wst{display:block;color:var(--blue);font-size:18px;font-weight:800}#wsTxt b{color:var(--red)}
 #wsSteps{display:flex;gap:6px;margin-bottom:10px}#wsSteps button{width:36px;height:36px;border-radius:50%;border:2px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-weight:800;cursor:pointer}#wsSteps button.on{background:var(--blue);border-color:var(--blue);color:#fff}
 .wnotions{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:10px;margin-top:14px}
 .wnotions div{background:var(--card);border-radius:14px;padding:10px 12px;box-shadow:var(--shadow);font-size:14.5px}.wnotions b{display:block;color:var(--red);font-size:16px}
@@ -502,6 +626,7 @@ nav.tabs a[href="#bilan"]{margin-left:auto;color:var(--red)}
     <p class="lead">Les 8 vidéos Lumni et la vidéo Arte sur les câbles en un seul endroit : l'essentiel à retenir, des fiches illustrées, des questions, des manipulations et un glossaire. Le test final portera sur tout ce contenu.</p>
     <div class="progress"><a href="#bilan" class="plink"><span id="pTxt">Ma progression : 0 %</span><div class="bar"><i id="pBar"></i></div></a><div class="pseg" id="pSeg"></div></div>
     <div class="mission" id="mission"></div>
+    <div class="savenote"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="18" r="1.4" fill="currentColor"/></svg><p><b>Ta progression est enregistrée sur ta tablette, dans ce navigateur.</b> Tu peux t'arrêter et revenir quand tu veux : reprends toujours <b>la même tablette</b> et <b>le même navigateur</b>, sans navigation privée. Sur un autre appareil ou un autre navigateur, tout repart de zéro.</p></div>
   </div>
   <div><div class="fig" id="heroFig" aria-label="Animation : des bits 0 et 1 voyagent de l'ordinateur au serveur en passant par le FAI, les routeurs et un câble sous-marin"></div><p class="faikey"><b>FAI</b> = fournisseur d'accès à Internet : l'entreprise à qui tu paies ta box ou ton forfait (en France : Orange, Free, SFR, Bouygues Telecom…). C'est elle qui te relie au reste d'Internet.</p></div>
 </div></header>
@@ -528,8 +653,8 @@ nav.tabs a[href="#bilan"]{margin-left:auto;color:var(--red)}
 
 <section class="band" data-view="cours"><div class="wrap">
   <div id="ctop"><h2>Comprendre</h2>
-  <p class="lead">Six fiches à suivre écran par écran, avec des animations et des activités. Chaque fiche se termine par un mini-quiz qui compte pour ta progression.</p></div>
-  <div class="ctiles" id="ctiles"></div>
+  <p class="lead">Six fiches à suivre écran par écran. Dans chaque fiche, les <b>activités</b> (encadré jaune, losange dans les points en bas) et le <b>mini-quiz</b> de la fin comptent pour ta progression : regarder ne suffit pas, il faut manipuler !</p></div>
+  <div class="cnext" id="cnext" hidden></div><div class="ctiles" id="ctiles"></div>
   <div class="lview" id="lview" hidden>
   <div class="lbar"><button class="btn" id="lBack">← Toutes les fiches</button><div><span class="cnum" id="lNum"></span><b id="lTitle"></b></div><span class="note" id="lCount"></span></div>
   <article class="lesson" id="c1">
@@ -537,7 +662,7 @@ nav.tabs a[href="#bilan"]{margin-left:auto;color:var(--red)}
     <p class="def"><b>Communiquer</b>, c'est échanger des informations. Un <b>émetteur</b> envoie un <b>message</b>, mis en forme avec un <b>code</b> partagé (des mots, des signaux, des 0 et des 1), par un <b>canal</b> (l'air, un fil, la lumière…), à un <b>récepteur</b> qui peut <b>répondre</b>. Quand la réponse est impossible, on parle plutôt d'<b>information</b> ou de diffusion.</p>
     <p class="note">Choisis un exemple pour remplir le schéma :</p>
     <div class="chips" id="comEx"></div>
-    <div class="flow" id="comFlow"></div>
+    <div class="cm-scene" id="comScene"></div><div class="flow" id="comFlow"></div>
     <p class="res" id="comRes"></p>
   </div><div class="slide"><div id="dragCom"></div></div><div class="slide lq" data-l="c1"></div></div>
   </article>
@@ -567,33 +692,61 @@ nav.tabs a[href="#bilan"]{margin-left:auto;color:var(--red)}
         <p class="note" id="arpaTxt">Arpanet fin 1969 : 4 ordinateurs, dans 4 universités et centres de recherche.</p>
       </div>
     </div>
-    </div><div class="slide"><div class="aside">
-      <h4>Et les hippies ?</h4>
-      <p>Internet n'a pas été construit par des hippies. Arpanet a été <b>financé par l'armée américaine</b> (l'ARPA) et construit par des <b>chercheurs d'universités</b> et d'entreprises d'informatique. Mais en Californie, la <b>contre-culture</b> des années 1960 et 1970 a beaucoup influencé l'<b>état d'esprit</b> des pionniers de la micro-informatique et d'Internet : partager librement, décentraliser, donner la parole à tous. Stewart Brand, figure de ce mouvement, a même écrit en 1995 un article intitulé « Nous devons tout aux hippies ». C'est une thèse, discutée par les historiens : retiens que les hippies ont surtout influencé les <b>valeurs</b> d'Internet, pas sa technique.</p>
+    </div><div class="slide"><h4 class="sub iw-h">Internet, une invention de hippies ?</h4>
+    <p class="note" style="margin:0 0 12px">On l'entend souvent. Retourne les 3 cartes pour démêler le vrai du faux.</p>
+    <div class="hp-cards" id="hpCards">
+      <button class="hp-card c1" aria-pressed="false"><span class="hp-f"><svg viewBox="0 0 90 90" aria-hidden="true"><path d="M45 8 78 20v24c0 20-14 32-33 40C26 76 12 64 12 44V20Z" fill="#fff" opacity=".95"/><text x="45" y="58" text-anchor="middle" font-size="34" font-weight="900" fill="#2b4cd8">$</text></svg><b>Qui a payé ?</b><small>Clique pour retourner</small></span>
+        <span class="hp-b"><em>L'armée américaine</em>Après Spoutnik (1957), le ministère de la Défense crée l'ARPA, qui finance Arpanet.<i class="hp-v no">Pas les hippies</i></span></button>
+      <button class="hp-card c2" aria-pressed="false"><span class="hp-f"><svg viewBox="0 0 90 90" aria-hidden="true"><path d="M45 14 84 30 45 46 6 30Z" fill="#fff"/><path d="M22 38v16c0 6 10 12 23 12s23-6 23-12V38L45 48Z" fill="#fff" opacity=".85"/><path d="M78 32v22" stroke="#ffc83d" stroke-width="4"/><circle cx="78" cy="58" r="5" fill="#ffc83d"/></svg><b>Qui a construit ?</b><small>Clique pour retourner</small></span>
+        <span class="hp-b"><em>Des chercheurs</em>Des universités (UCLA, Stanford…) et des entreprises d'informatique ont conçu les machines et les protocoles.<i class="hp-v no">Pas les hippies</i></span></button>
+      <button class="hp-card c3" aria-pressed="false"><span class="hp-f"><svg viewBox="0 0 90 90" aria-hidden="true"><g fill="#fff"><circle cx="45" cy="24" r="14"/><circle cx="66" cy="40" r="14"/><circle cx="58" cy="64" r="14"/><circle cx="32" cy="64" r="14"/><circle cx="24" cy="40" r="14"/></g><circle cx="45" cy="46" r="12" fill="#ffc83d"/></svg><b>Quel état d'esprit ?</b><small>Clique pour retourner</small></span>
+        <span class="hp-b"><em>La contre-culture</em>En Californie, l'esprit des années 1960-70 inspire les pionniers : partager librement, décentraliser, donner la parole à tous.<i class="hp-v yes">Là, oui !</i></span></button>
+    </div>
+    <div class="hp-quote" id="hpQuote" hidden><span>1995</span><p>Stewart Brand, figure de la contre-culture, publie un article intitulé <b>« Nous devons tout aux hippies »</b>. C'est une thèse, discutée par les historiens.</p></div>
+    <p class="hp-ret" id="hpRet" hidden><b>À retenir :</b> les hippies ont influencé les <b>valeurs</b> d'Internet (partage, liberté), pas sa <b>technique</b> ni son financement.</p>
     </div>
   </div><div class="slide lq" data-l="c2"></div></div>
   </article>
 
   <article class="lesson" id="c3">
     <h3><span class="ln">3</span>Internet ou Web : ne plus confondre</h3><div class="slides"><div class="slide">
-    <p class="def"><b>Internet</b> est l'<b>infrastructure</b> : le réseau mondial des réseaux, fait de câbles, de fibres, de routeurs, qui se parlent avec TCP/IP. Le <b>Web</b> est <b>un service</b> qui utilise Internet, parmi d'autres : des pages reliées par des liens, qu'on lit avec un navigateur.</p>
-    <div class="layers">
-      <p class="layerlbl">Les services : clique sur l'un d'eux</p>
-      <div class="svc" id="svc"></div>
-      <div class="road" aria-label="Internet, représenté comme une route sur laquelle circulent des données"><span>Internet : câbles, fibres, routeurs, protocole TCP/IP</span><i></i></div>
-      <p class="res" id="svcTxt">Tous ces services roulent sur la même « route » : Internet.</p>
+    <div class="iw-duo">
+      <div class="iw-card inet"><svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="30" fill="none" stroke="#fff" stroke-width="3" opacity=".5"/><ellipse cx="40" cy="40" rx="13" ry="30" fill="none" stroke="#fff" stroke-width="3" opacity=".5"/><path d="M10 40h60" stroke="#fff" stroke-width="3" opacity=".5"/><g stroke="#ffc83d" stroke-width="3"><path d="M18 26 40 14 62 28 58 56 34 66 20 52Z" fill="none"/><path d="M40 14 34 66M18 26 58 56"/></g><g fill="#fff"><circle cx="18" cy="26" r="5"/><circle cx="40" cy="14" r="5"/><circle cx="62" cy="28" r="5"/><circle cx="58" cy="56" r="5"/><circle cx="34" cy="66" r="5"/><circle cx="20" cy="52" r="5"/></g></svg>
+        <span class="iw-tag">L'infrastructure</span><b>Internet</b><p>Le réseau mondial des réseaux : câbles, fibres, routeurs, qui se parlent avec <strong>TCP/IP</strong>. Il naît avec Arpanet en <strong>1969</strong>.</p></div>
+      <div class="iw-vs">≠</div>
+      <div class="iw-card web"><svg viewBox="0 0 80 80" aria-hidden="true"><rect x="8" y="14" width="64" height="52" rx="8" fill="#fff" opacity=".95"/><path d="M8 22a8 8 0 0 1 8-8h48a8 8 0 0 1 8 8v6H8z" fill="#ffc83d"/><circle cx="16" cy="21" r="2.5" fill="#e83e67"/><circle cx="23" cy="21" r="2.5" fill="#7c4dff"/><rect x="16" y="36" width="30" height="6" rx="3" fill="#7c4dff"/><rect x="16" y="47" width="46" height="4" rx="2" fill="#d9d4ff"/><rect x="16" y="55" width="22" height="4" rx="2" fill="#e83e67"/></svg>
+        <span class="iw-tag">Un service</span><b>Le Web</b><p>Des <strong>pages</strong> reliées par des <strong>liens</strong>, qu'on lit avec un navigateur. Inventé par Tim Berners-Lee au CERN : <strong>1989-1991</strong>.</p></div>
     </div>
-    </div><div class="slide"><div class="scroll"><table class="cmp">
-      <thead><tr><th></th><th>Internet</th><th>Le Web</th></tr></thead>
-      <tbody>
-        <tr><th>C'est…</th><td>le réseau mondial des réseaux, l'infrastructure</td><td>un service : des pages reliées par des liens</td></tr>
-        <tr><th>Naissance</th><td>Arpanet en 1969, TCP/IP adopté en 1983</td><td>proposé en 1989, lancé en 1991</td></tr>
-        <tr><th>Inventé par</th><td>des chercheurs financés par l'ARPA ; Vint Cerf et Bob Kahn pour TCP/IP</td><td>Tim Berners-Lee, au CERN</td></tr>
-        <tr><th>On y accède avec</th><td>une box, un câble, le Wi-Fi, la 4G ou la 5G</td><td>un navigateur (Firefox, Chrome, Safari…)</td></tr>
-        <tr><th>Image</th><td>le réseau routier</td><td>une ligne de bus qui emprunte les routes</td></tr>
-      </tbody>
-    </table></div>
-  </div><div class="slide"><h4 class="sub">Comment fonctionne le Web ?</h4>
+    <h4 class="sub iw-h">Un seul Internet, plein de services</h4>
+    <p class="note" style="margin:0 0 10px">Clique sur un service : regarde-le partir sur la « route » Internet.</p>
+    <div class="svc iw-svc" id="svc"></div>
+    <div class="iw-scene"><svg viewBox="0 0 1000 280" role="img" aria-label="Un service circule sur la route Internet, de chez toi jusqu'aux serveurs ; sous la route, les câbles, les fibres et les routeurs">
+      <defs><linearGradient id="iwSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c9d8ff"/><stop offset="1" stop-color="#f3e8ff"/></linearGradient><linearGradient id="iwGr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1d2040"/><stop offset="1" stop-color="#2b1f52"/></linearGradient></defs>
+      <rect width="1000" height="152" fill="url(#iwSky)"/><circle cx="760" cy="40" r="20" fill="#ffc83d"/>
+      <g fill="#fff" opacity=".85"><ellipse cx="300" cy="40" rx="40" ry="12"/><ellipse cx="330" cy="32" rx="26" ry="12"/><ellipse cx="620" cy="55" rx="34" ry="10"/></g>
+      <g transform="translate(30 70)"><path d="M0 34 38 6l38 28v46H0Z" fill="#ff7a59"/><path d="M-6 36 38 2l44 34" fill="none" stroke="#e83e67" stroke-width="7" stroke-linejoin="round"/><rect x="28" y="50" width="20" height="30" rx="3" fill="#1d2040"/><rect x="8" y="42" width="14" height="14" rx="2" fill="#fff"/><rect x="54" y="42" width="14" height="14" rx="2" fill="#fff"/></g>
+      <text x="124" y="128" class="iw-lb">Toi</text>
+      <g transform="translate(890 54)"><rect width="76" height="96" rx="8" fill="#1d2040"/><g fill="#2b2f55"><rect x="8" y="10" width="60" height="16" rx="3"/><rect x="8" y="32" width="60" height="16" rx="3"/><rect x="8" y="54" width="60" height="16" rx="3"/><rect x="8" y="76" width="60" height="12" rx="3"/></g><g fill="#3fd9b0" class="iw-led"><circle cx="58" cy="18" r="3"/><circle cx="58" cy="40" r="3"/><circle cx="58" cy="62" r="3"/></g></g>
+      <text x="876" y="128" class="iw-lb" text-anchor="end">Serveurs</text>
+      <rect y="152" width="1000" height="56" fill="#2a2d3a"/><line x1="0" y1="180" x2="1000" y2="180" class="iw-lane"/>
+      <rect y="208" width="1000" height="72" fill="url(#iwGr)"/>
+      <g fill="none" stroke-width="4" stroke-linecap="round"><path d="M0 238C200 230 300 250 500 240S800 232 1000 242" stroke="#e83e67"/><path d="M0 254C220 260 330 246 520 256S820 264 1000 252" stroke="#ffc83d"/><path d="M0 270C180 266 360 276 540 268S860 264 1000 272" stroke="#3fd9b0"/></g>
+      <g><circle cx="250" cy="254" r="11" fill="#fff"/><circle cx="520" cy="256" r="11" fill="#fff"/><circle cx="780" cy="254" r="11" fill="#fff"/><g fill="#5b5bf6"><circle cx="250" cy="254" r="5"/><circle cx="520" cy="256" r="5"/><circle cx="780" cy="254" r="5"/></g></g>
+      <text x="500" y="226" class="iw-ug" text-anchor="middle">INTERNET : câbles, fibres optiques, routeurs (ronds blancs), protocole TCP/IP</text>
+      <g id="iwCar"><g class="iw-carIn"><rect x="-70" y="-26" width="140" height="40" rx="12" id="iwBody" fill="#e83e67"/><rect x="-58" y="-20" width="40" height="18" rx="4" fill="#fff" opacity=".85"/><text x="14" y="0" class="iw-ct" id="iwCarT" text-anchor="middle">Web</text><circle cx="-40" cy="16" r="9" fill="#1d2040"/><circle cx="40" cy="16" r="9" fill="#1d2040"/><circle cx="-40" cy="16" r="3.5" fill="#cfd3e6"/><circle cx="40" cy="16" r="3.5" fill="#cfd3e6"/><text x="-38" y="-6" class="iw-ic" id="iwCarI" text-anchor="middle">www</text></g></g>
+    </svg></div>
+    <div class="iw-info" id="svcTxt"><b>Tous ces services roulent sur la même « route » : Internet.</b> Le Web n'est que l'un d'eux.</div>
+    </div><div class="slide"><h4 class="sub iw-h">Internet et le Web : la carte d'identité</h4>
+    <div class="iw-grid">
+      <div></div><div class="iw-hd inet">Internet</div><div class="iw-hd web">Le Web</div>
+      <div class="iw-k"><span>?</span>C'est…</div><div class="iw-c inet"><b>l'infrastructure</b>le réseau mondial des réseaux</div><div class="iw-c web"><b>un service</b>des pages reliées par des liens</div>
+      <div class="iw-k"><span>★</span>Naissance</div><div class="iw-c inet"><em>1969</em>Arpanet ; TCP/IP adopté en 1983</div><div class="iw-c web"><em>1991</em>proposé en 1989, lancé en 1991</div>
+      <div class="iw-k"><span>☺</span>Inventé par</div><div class="iw-c inet"><b>des chercheurs</b>financés par l'ARPA ; Vint Cerf et Bob Kahn pour TCP/IP</div><div class="iw-c web"><b>Tim Berners-Lee</b>au CERN, près de Genève</div>
+      <div class="iw-k"><span>⇄</span>On y accède avec</div><div class="iw-c inet"><b>une connexion</b>box, câble, Wi-Fi, 4G ou 5G</div><div class="iw-c web"><b>un navigateur</b>Firefox, Chrome, Safari…</div>
+      <div class="iw-k"><span>◎</span>L'image à retenir</div><div class="iw-c inet"><svg viewBox="0 0 120 40" class="iw-mini" aria-hidden="true"><rect y="8" width="120" height="24" rx="4" fill="#2a2d3a"/><line x1="0" y1="20" x2="120" y2="20" stroke="#ffc83d" stroke-width="3" stroke-dasharray="10 8"/></svg><b>le réseau routier</b></div><div class="iw-c web"><svg viewBox="0 0 120 40" class="iw-mini" aria-hidden="true"><rect y="22" width="120" height="16" rx="4" fill="#2a2d3a"/><rect x="30" y="4" width="62" height="24" rx="6" fill="#e83e67"/><rect x="36" y="8" width="14" height="9" rx="2" fill="#fff"/><rect x="54" y="8" width="14" height="9" rx="2" fill="#fff"/><rect x="72" y="8" width="14" height="9" rx="2" fill="#fff"/><circle cx="44" cy="30" r="5" fill="#1d2040"/><circle cx="80" cy="30" r="5" fill="#1d2040"/></svg><b>une ligne de bus qui emprunte les routes</b></div>
+    </div>
+    <p class="iw-trap"><b>Piège classique :</b> on dit souvent « je cherche des informations <b>sur Internet</b> ». C'est faux : tu les cherches <b>sur le Web</b>, avec un navigateur et un moteur de recherche, dans des pages web. Internet, lui, ne fait que <b>transporter</b> ces pages jusqu'à toi.</p>
+    </div><div class="slide"><h4 class="sub">Comment fonctionne le Web ?</h4>
     <p class="def">Le Web fonctionne sur le principe <b>client / serveur</b> : ton navigateur demande une page, un serveur la lui envoie. Suis les étapes.</p>
     <div class="wsbox"><div id="wsSteps"></div><div id="wsScene"></div><p id="wsTxt"></p><div class="navb"><button class="btn" id="wsPrev">Étape précédente</button><button class="btn pri" id="wsNext">Étape suivante</button></div></div>
     <div class="wnotions"><div><b>URL</b>L'adresse d'une page web.</div><div><b>HTTP / HTTPS</b>Le protocole du Web ; le S veut dire sécurisé (chiffré).</div><div><b>HTML</b>Le langage dans lequel les pages sont écrites.</div><div><b>Navigateur</b>Le logiciel qui demande et affiche les pages.</div></div>
@@ -632,9 +785,20 @@ nav.tabs a[href="#bilan"]{margin-left:auto;color:var(--red)}
       <p class="note" style="margin:8px 0 0">Sur l'illustration : <span style="color:#c99700;font-weight:700">tirets jaunes</span> = ondes radio (sans fil) ; <span style="color:#e83e67;font-weight:700">traits rouges</span> = fibres optiques.</p>
     </div>
     </div><div class="slide"><h4 class="sub">La vidéo : Câbles sous-marins, la guerre invisible (Arte, 13 min)</h4>
-    <p class="def">Regarde-la en entier : tu vas voir comment on pose ces câbles au fond des océans, pourquoi ils sont fragiles et pourquoi ils sont devenus un enjeu entre les pays. Les questions sont dans l'onglet <a href="#videos" data-gov="8">Vidéos, carte 9</a>.</p>
+    <p class="def">Regarde-la en entier : tu vas voir comment on pose ces câbles au fond des océans, pourquoi ils sont fragiles et pourquoi ils sont devenus un enjeu entre les pays.</p>
     <div data-yt="vDcFu77bGcI" data-title="Câbles sous-marins : la guerre invisible (Arte)"></div>
-    <div class="vlinks"><a href="https://www.submarinecablemap.com/" target="_blank" rel="noopener">Carte interactive des câbles sous-marins du monde</a><a href="#videos" data-gov="8">Répondre aux questions de la vidéo</a></div>
+    <div class="vlinks"><a href="https://www.submarinecablemap.com/" target="_blank" rel="noopener">Carte interactive des câbles sous-marins du monde</a></div>
+    <div class="km">
+      <a class="km-prev" href="https://map.kmcd.dev/" target="_blank" rel="noopener" aria-label="Ouvrir la carte de l'infrastructure d'Internet (nouvel onglet)">
+        <svg viewBox="0 0 400 220" aria-hidden="true"><defs><radialGradient id="kmG" cx=".5" cy=".45" r=".6"><stop offset="0" stop-color="#1b3a8a"/><stop offset="1" stop-color="#07102e"/></radialGradient></defs><rect width="400" height="220" fill="#050b22"/><circle cx="200" cy="100" r="88" fill="url(#kmG)"/><g fill="#2b4fa8" opacity=".9"><path d="M140 50q30-14 50 4 6 20-10 30-24 4-34-10z"/><path d="M200 70q34-10 54 10 8 26-12 40-20 6-30-14z"/><path d="M150 110q20 0 26 20-4 26-22 30-14-16-4-50z"/><path d="M240 130q20-4 30 10-6 14-24 10z"/></g><g fill="none" stroke-width="2" stroke-linecap="round" class="km-l"><path d="M120 70Q170 40 230 66" stroke="#ff4d6d"/><path d="M130 100Q200 120 270 92" stroke="#ffc83d"/><path d="M160 140Q210 110 262 138" stroke="#3fd9b0"/><path d="M190 60Q220 100 250 140" stroke="#7cc4ff"/><path d="M140 80Q150 120 168 150" stroke="#ff9f43"/></g><g fill="#fff"><circle cx="120" cy="70" r="3"/><circle cx="230" cy="66" r="3"/><circle cx="270" cy="92" r="3"/><circle cx="262" cy="138" r="3"/><circle cx="168" cy="150" r="3"/></g>
+          <rect x="30" y="196" width="340" height="6" rx="3" fill="#1d2a55"/><rect x="30" y="196" width="0" height="6" rx="3" fill="#ffc83d" class="km-t"/><text x="30" y="188" font-size="12" font-weight="800" fill="#cfe0ff">1858</text><text x="370" y="188" font-size="12" font-weight="800" fill="#cfe0ff" text-anchor="end">aujourd'hui</text></svg>
+        <span class="vlab">Ouvrir la carte ↗</span></a>
+      <div class="km-txt"><h5>Voyage dans le temps : 160 ans de câbles</h5>
+        <p>Une carte en 3D de l'infrastructure d'Internet : câbles sous-marins, points d'échange, pannes en direct. Avec sa frise, on remonte jusqu'au premier câble télégraphique transatlantique (1858).</p>
+        <p class="km-m"><b>Ta mission</b> (le site est en anglais) :</p>
+        <ol><li>Avec la frise en bas (<i>timeline</i>), reviens en <b>1858</b>, puis lance la lecture : regarde les câbles se multiplier.</li><li>Zoome sur <b>Marseille</b> : arrive-t-il beaucoup de câbles en France ?</li><li>Passe en vue <b>globe</b> (3D) et fais tourner la Terre.</li><li>Regarde les pannes en direct (<i>outages</i>) : un pays est-il coupé aujourd'hui ?</li></ol>
+        <p class="km-lex"><b>Petit lexique :</b> <i>cable</i> = câble · <i>landing point</i> = arrivée d'un câble sur la côte · <i>outage</i> = panne · <i>IXP</i> = point d'échange entre réseaux</p></div>
+    </div>
     </div><div class="slide"><h4 class="sub">Et si on coupe un câble ?</h4>
     <p class="def">Clique sur un câble (en jaune) pour le couper. Qui reste relié au reste d'Internet ? Puis lance le scénario réel des Tonga, et essaie avec un câble de secours.</p>
     <div class="tfig"><svg viewBox="0 0 700 400" id="tSvg" role="img" aria-label="Carte simplifiée du Pacifique Sud : Tonga, Fidji, Australie, Nouvelle-Zélande, Hawaï et États-Unis reliés par des câbles sous-marins"></svg></div>
@@ -642,38 +806,24 @@ nav.tabs a[href="#bilan"]{margin-left:auto;color:var(--red)}
     <p class="res" id="tRes"></p><p id="tStory"></p>
     <p class="note">À retenir : un pays relié par un seul câble est très fragile. Plusieurs câbles par des routes différentes, c'est le principe du réseau en toile.</p>
     </div><div class="slide"><h4 class="sub">Explore l'illustration</h4>
-    <p class="note">Clique sur un numéro pour découvrir chaque élément et son chiffre clé.</p>
+    <p class="note">Clique sur un numéro rouge (sur le dessin ou ci-dessous) pour découvrir chaque élément et son chiffre clé.</p>
+    <div class="scroll"><div class="fig worldfig"><svg viewBox="0 0 1000 520" id="world2" role="img" aria-label="Le même paysage, avec 8 repères numérotés à explorer"></svg></div></div>
     <div class="chips" id="worldBtns" style="margin-top:10px"></div>
     <div class="winfo" id="winfo"></div>
-    </div><div class="slide"><div class="shares">
-      <div><h5>Tout le trafic mondial (2025)</h5>
-        <div class="bar2"><span style="width:65%;background:var(--blue)">Réseaux fixes ≈ 65 %</span><span style="width:35%;background:var(--red)">4G/5G ≈ 35 %</span></div>
-        <p class="note">Réseaux fixes : box reliée par fibre, câble ou cuivre (souvent avec du Wi-Fi à la maison). Réseaux mobiles : antennes 4G et 5G.</p></div>
-      <div><h5>Sur un smartphone</h5>
-        <div class="bar2"><span style="width:85%;background:var(--blue)">Wi-Fi ≈ 80 à 90 %</span><span style="width:15%;background:var(--red)">4G/5G</span></div>
-        <p class="note">Mesure faite aux États-Unis (2024) : à la maison, au lycée, le téléphone passe surtout par le Wi-Fi.</p></div>
-      <div><h5>Entre les continents</h5>
-        <div class="bar2"><span style="width:98%;background:var(--ink);color:var(--bg)">Câbles sous-marins 97 à 99 %</span><span style="width:2%;background:#ffcf33" aria-label="Satellites, moins de 1 %"></span></div>
-        <p class="note">Les satellites transportent moins de 1 % : ils servent surtout là où il n'y a pas de câble (bateaux, avions, zones isolées).</p></div>
+    </div><div class="slide"><h4 class="sub iw-h">Devine les chiffres !</h4>
+    <p class="note" style="margin:0 0 12px">Fais glisser le curseur sur ta réponse, puis clique sur « Vérifier ». Plus tu es proche, plus tu gagnes d'étoiles.</p>
+    <div class="gs" id="gsBox"></div>
+    <p class="gs-tot" id="gsTot"></p>
+    <p class="note">Sources : Ericsson Mobility Report (2025), Opensignal (2024), Internet Society et UIT (2025), Arcep (2025). Ce sont des ordres de grandeur, qui changent chaque année.</p>
+    </div><div class="slide"><h4 class="sub iw-h">Épluche un câble sous-marin</h4>
+    <div class="kpis kc" id="kpiC">
+      <div><b data-n="570" data-p="≈ ">≈ 570</b><span>câbles sous-marins en service ou en projet (2025)</span></div>
+      <div><b data-n="99" data-p="97 à " data-s=" %">97 à 99 %</b><span>du trafic entre continents passe par ces câbles</span></div>
+      <div><b data-n="35" data-p="× " data-s=" ">× 35</b><span>le tour de la Terre : 1,4 à 1,7 million de km de câbles</span></div>
     </div>
-    <p class="note">Sources des chiffres : Ericsson Mobility Report (2025), Opensignal (2024), Internet Society et UIT (2025), Arcep (2025). Ce sont des ordres de grandeur, qui changent chaque année.</p>
-
-    </div><div class="slide"><div class="kpis">
-      <div><b>≈ 570</b><span>câbles sous-marins en service ou en projet (2025)</span></div>
-      <div><b>97 à 99 %</b><span>du trafic Internet entre continents passe par ces câbles ; les satellites, moins de 1 %</span></div>
-      <div><b>1,4 à 1,7 million</b><span>de km de câbles au fond des océans, plus de 35 fois le tour de la Terre</span></div>
-    </div>
-    <div class="two" style="margin-top:18px;align-items:center">
-      <div class="fig cablefig"><svg viewBox="0 0 300 300" role="img" aria-label="Coupe d'un câble sous-marin"><g transform="translate(150 150)"><circle r="130" fill="#5b606b"/><circle r="104" fill="#b87333"/><circle r="80" fill="#c9cdd6"/><circle r="50" fill="#e9b949"/><circle r="10" cx="-16" cy="-8" fill="#ff2a3d"/><circle r="10" cx="14" cy="-12" fill="#ff2a3d"/><circle r="10" cx="0" cy="16" fill="#ff2a3d"/></g></svg></div>
-      <ul class="legend">
-        <li><i style="background:#ff2a3d"></i><span><b>Fibres optiques</b> : des fils de verre fins comme un cheveu, où voyage la lumière du laser</span></li>
-        <li><i style="background:#e9b949"></i><span><b>Tube rempli de gel</b> qui protège les fibres</span></li>
-        <li><i style="background:#c9cdd6"></i><span><b>Fils d'acier</b> : la solidité</span></li>
-        <li><i style="background:#b87333"></i><span><b>Cuivre</b> : il alimente en électricité les répéteurs qui relancent le signal tout au long du trajet</span></li>
-        <li><i style="background:#5b606b"></i><span><b>Gaine isolante</b> ; près des côtes, on ajoute une armure contre les ancres et les chaluts</span></li>
-      </ul>
-    </div>
-  
+    <div class="pc-wrap"><svg viewBox="0 0 1000 230" id="pcSvg" role="img" aria-label="Câble sous-marin vu de côté : on retire les couches une à une jusqu'aux fibres où circule la lumière"></svg></div>
+    <div class="pc-ctl"><button class="btn pri" id="pcNext">Retirer la gaine →</button><button class="btn" id="pcReset">Remettre le câble</button><span class="pc-dots" id="pcDots"></span></div>
+    <div class="iw-info" id="pcTxt"></div>
     </div><div class="slide lq" data-l="c5"></div></div>
   </article>
 
@@ -996,8 +1146,19 @@ $('#track').addEventListener('click',ev=>{const b=ev.target.closest('.ev');if(!b
 /* ---------- vidéos ---------- */
 store.q=store.q||{};
 let updP=()=>{const n=Object.values(store.q).filter(Boolean).length;$('#pTxt').textContent=`${n} / 24 questions réussies`;$('#pBar').style.width=(n/24*100)+'%'};
-$('#vids').innerHTML=VIDS.map((v,vi)=>`<article class="card"><div class="vhead"><div class="vnum">${vi+1}</div><div><h3>${esc(v.t)}</h3><a href="${v.u}" target="_blank" rel="noopener">${v.yt?'Voir la vidéo sur YouTube':'Voir la vidéo sur Lumni'}</a><br><span class="vprog" data-v="${vi}"></span></div></div>${v.yt?`<div data-yt="${v.yt}" data-title="${esc(v.t)}"></div>`:''}
- <details ${vi===0?'open':''}><summary>L'essentiel à retenir</summary><ul class="ess">${v.e.map(x=>`<li>${x}</li>`).join('')}</ul></details>
+const THC=[['#2b2f7a','#5b5bf6'],['#b0306a','#ff6b8b'],['#0b6b5a','#18c29a'],['#114a9e','#2b8cff']];
+const TH=[
+ `<path d="M0 150q80-40 160-10t160 0v80H0z" fill="#ffffff" opacity=".18"/><g fill="#fff" opacity=".85"><circle cx="70" cy="100" r="12"/><circle cx="82" cy="78" r="15"/><circle cx="70" cy="52" r="18"/></g><path d="M62 150l8-40 8 40z" fill="#ffc83d"/><g transform="translate(228 104)"><rect x="-34" y="0" width="68" height="40" rx="10" fill="#ffc83d"/><path d="M-40-4q0-16 16-16h48q16 0 16 16v8h-18v-6h-44v6h-18z" fill="#1d2040"/><circle r="10" cy="20" fill="#1d2040"/></g>`,
+ `<g stroke="#fff" stroke-width="3" opacity=".7" fill="none"><path d="M70 60 160 40 250 70M70 60 110 130 160 40M110 130 210 130 250 70M160 40 210 130"/></g>${[[70,60],[160,40],[250,70],[110,130],[210,130]].map(([x,y])=>`<g transform="translate(${x} ${y})"><rect x="-18" y="-13" width="36" height="24" rx="3" fill="#1d2040"/><rect x="-14" y="-9" width="28" height="16" rx="2" fill="#ffc83d"/></g>`).join('')}`,
+ `<circle cx="160" cy="90" r="58" fill="#fff" opacity=".95"/><ellipse cx="160" cy="90" rx="24" ry="58" fill="none" stroke="#0b6b5a" stroke-width="4"/><path d="M102 90h116M110 60h100M110 120h100" stroke="#0b6b5a" stroke-width="4"/><circle cx="246" cy="46" r="22" fill="#ffc83d"/><text x="246" y="56" text-anchor="middle" font-size="28" font-weight="900" fill="#1d2040">?</text>`,
+ `<g transform="translate(160 92)"><rect x="-38" y="-6" width="76" height="58" rx="10" fill="#ffc83d"/><path d="M-24-6v-18a24 24 0 0 1 46-10" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round"/><circle cy="20" r="8" fill="#1d2040"/></g><path d="M236 60q14-18 30-6-10 2-12 14 14 2 18-8-2 22-24 22-10 0-12-22z" fill="#fff"/>`,
+ `<g transform="translate(110 70)"><rect x="-50" y="-30" width="100" height="56" rx="16" fill="#fff"/><path d="M-26 26-30 44l18-18" fill="#fff"/><circle cx="-22" r="6" fill="#ff6b8b"/><circle r="6" fill="#ff6b8b"/><circle cx="22" r="6" fill="#ff6b8b"/></g><g transform="translate(222 116)"><rect x="-46" y="-28" width="92" height="52" rx="16" fill="#ffc83d"/><path d="M24 24l6 18-20-18" fill="#ffc83d"/><path d="M0 12c-16-10-20-18-12-24 6-4 12 0 12 4 0-4 6-8 12-4 8 6 4 14-12 24z" fill="#e83e67"/></g>`,
+ `<path d="M30 120H290" stroke="#fff" stroke-width="8" stroke-linecap="round" opacity=".6"/>${[90,160,230].map(x=>`<circle cx="${x}" cy="120" r="18" fill="#fff"/><path d="M${x-8} 116h14l-4-4M${x+8} 124h-14l4 4" stroke="#114a9e" stroke-width="3" fill="none" stroke-linecap="round"/>`).join('')}${[60,128,196].map(x=>`<rect x="${x}" y="72" width="26" height="20" rx="4" fill="#ffc83d" stroke="#1d2040" stroke-width="2"/>`).join('')}`,
+ `<g transform="translate(160 90)"><rect x="-80" y="-44" width="160" height="94" rx="10" fill="#fff"/><path d="M-80-38 0 14 80-38" fill="none" stroke="#2b2f7a" stroke-width="4"/><rect x="-62" y="22" width="124" height="22" rx="6" fill="#ffc83d"/><text y="38" text-anchor="middle" font-size="15" font-weight="900" fill="#1d2040">IP 82.64.10.7</text></g>`,
+ `<g transform="translate(80 92)"><rect x="-42" y="-34" width="84" height="58" rx="6" fill="#1d2040"/><rect x="-36" y="-28" width="72" height="44" rx="3" fill="#0b6b5a"/><text x="-26" y="2" font-size="22" font-weight="900" fill="#3fd9b0" font-family="monospace">LO_</text></g><g transform="translate(240 92)"><rect x="-42" y="-34" width="84" height="58" rx="6" fill="#1d2040"/><rect x="-36" y="-28" width="72" height="44" rx="3" fill="#0b6b5a"/></g><path d="M124 92H196" stroke="#ffc83d" stroke-width="5" stroke-dasharray="8 8"/><text x="160" y="40" text-anchor="middle" font-size="22" font-weight="900" fill="#ffc83d">1969</text>`];
+const thumb=(v,vi)=>{const [a,b]=THC[vi%4];return `<a class="vthumb" href="${v.u}" target="_blank" rel="noopener" aria-label="Regarder la vidéo ${vi+1} sur Lumni : ${esc(v.t)}"><svg viewBox="0 0 320 180" aria-hidden="true"><defs><linearGradient id="thg${vi}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs><rect width="320" height="180" fill="url(#thg${vi})"/>${TH[vi]||''}</svg><span class="vplay"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span><span class="vlab">Regarder sur Lumni ↗</span></a>`};
+$('#vids').innerHTML=VIDS.map((v,vi)=>`<article class="card">${v.yt?'':thumb(v,vi)}<div class="vhead"><div class="vnum">${vi+1}</div><div><h3>${esc(v.t)}</h3><a href="${v.u}" target="_blank" rel="noopener">${v.yt?'Voir la vidéo sur YouTube':'Voir la vidéo sur Lumni'}</a><br><span class="vprog" data-v="${vi}"></span></div></div>${v.yt?`<div data-yt="${v.yt}" data-title="${esc(v.t)}"></div>`:''}
+ <details ${vi===0?'open':''}><summary>L'essentiel à retenir</summary><ul class="ess">${v.e.map(x=>`<li>${x.replace(/(^|[\s(])((?:1[6-9]|20)\d\d)(?![\d%])/g,'$1<b class="yr">$2</b>')}</li>`).join('')}</ul></details>
  ${v.q.map((q,qi)=>{const id=vi+'-'+qi;const order=shuffle(q[1].map((o,i)=>i));return `<div class="q" data-id="${id}"><p>${esc(q[0])}</p><div class="opts">${order.map(i=>`<button class="opt" data-c="${i===0?1:0}">${esc(q[1][i])}</button>`).join('')}</div><div class="fb" hidden></div></div>`}).join('')}</article>`).join('');
 $('#vids').addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b)return;const q=b.closest('.q');if(q.dataset.done)return;q.dataset.done=1;
   const ok=b.dataset.c==='1';q.querySelectorAll('.opt').forEach(o=>{if(o.dataset.c==='1')o.classList.add('good')});if(!ok)b.classList.add('bad');
@@ -1150,8 +1311,29 @@ const COM=[['Conversation','Toi','Des mots (le langage articulé)',"L'air (ondes
  ['Radio','Une station de radio','Voix et musique','Les ondes radio',"Des milliers d'auditeurs",0],
  ['E-mail','Toi','Du texte codé en 0 et en 1','Internet : fibres, routeurs','Le destinataire',1]];
 $('#comEx').innerHTML=COM.map((c,i)=>`<button class="chip" data-i="${i}" aria-pressed="${i===0}">${esc(c[0])}</button>`).join('');
-const drawCom=i=>{const c=COM[i];const box=(l,v)=>`<div class="fbox"><small>${l}</small><b>${esc(v)}</b></div>`;
-  $('#comFlow').innerHTML=box('Émetteur',c[1])+'<span class="arr" aria-hidden="true">→</span>'+box('Message et code',c[2])+'<span class="arr" aria-hidden="true">→</span>'+box('Canal',c[3])+'<span class="arr" aria-hidden="true">→</span>'+box('Récepteur',c[4])+
+const CMV=[{e:'p',r:'p',ch:'air',msg:'Salut !',rep:'Ça va ?'},{e:'p',r:'p',ch:'smoke',msg:'∿ ∿ ∿',rep:'∿ ∿'},{e:'tower',r:'tower',ch:'eye',msg:'⊢ ⊣ ⊥',rep:'⊣ ⊢'},{e:'p',r:'p',ch:'wire',msg:'Allô ?',rep:'Oui !'},{e:'radio',r:'crowd',ch:'radio',msg:'♪ Infos',rep:''},{e:'pc',r:'pc',ch:'net',msg:'01101',rep:'10010'}];
+const cmIcon=(t,x,c)=>{if(t==='p')return `<g transform="translate(${x} 70)"><circle cx="0" cy="0" r="18" fill="#ffcfa8"/><path d="M-18-4a18 18 0 0 1 36 0q-6-12-18-12t-18 12z" fill="#1d2040"/><path d="M-30 74v-30a30 30 0 0 1 60 0v30z" fill="${c}"/></g>`;
+  if(t==='tower')return `<g transform="translate(${x} 40)"><path d="M-14 104 -8 20h16l6 84z" fill="#8a6a4a"/><rect x="-3" y="-6" width="6" height="30" fill="#5c4430"/><g stroke="${c}" stroke-width="6" stroke-linecap="round" class="cm-arm"><path d="M0 0h-28"/><path d="M-28 0v-16"/><path d="M0 0l24 14"/></g></g>`;
+  if(t==='radio')return `<g transform="translate(${x} 30)"><path d="M-22 114 0 0l22 114" fill="none" stroke="#5c607a" stroke-width="5"/><path d="M-14 74h28M-8 40h16" stroke="#5c607a" stroke-width="4"/><circle cx="0" cy="0" r="8" fill="${c}"/></g>`;
+  if(t==='pc')return `<g transform="translate(${x} 60)"><rect x="-38" y="0" width="76" height="52" rx="6" fill="#1d2040"/><rect x="-32" y="6" width="64" height="38" rx="3" fill="${c}"/><path d="M-12 52h24l6 16h-36z" fill="#5c607a"/></g>`;
+  return `<g transform="translate(${x} 0)">${[-36,0,36].map((d,k)=>`<g transform="translate(${d} ${k===1?78:92}) scale(.7)"><circle r="18" fill="#ffcfa8"/><path d="M-30 74v-30a30 30 0 0 1 60 0v30z" fill="${['#10b38a','#2b8cff','#ffc83d'][k]}"/></g>`).join('')}</g>`};
+const cmChan=t=>{const y=104;
+  if(t==='air')return [0,1,2].map(k=>`<path d="M${330+k*130} ${y-24}q14 24 0 48" fill="none" stroke="#7c9cff" stroke-width="4" stroke-linecap="round" class="cm-wave" style="animation-delay:${k*.4}s"/>`).join('')+`<text x="500" y="${y+62}" class="cm-t" text-anchor="middle" fill="#5b5bf6">l'air : ondes sonores</text>`;
+  if(t==='smoke')return `<path d="M200 190q150-70 300-20t300 0" fill="#8fcf8a"/>`+[0,1,2].map(k=>`<circle cx="${300+k*40}" cy="120" r="${14+k*3}" fill="#b9bccb" class="cm-puff" style="animation-delay:${k*.6}s;transform-box:fill-box;transform-origin:center"/>`).join('')+`<line x1="270" y1="70" x2="730" y2="70" stroke="#ffc83d" stroke-width="3" stroke-dasharray="6 8"/><text x="500" y="60" class="cm-t" text-anchor="middle">la vue, de colline en colline</text>`;
+  if(t==='eye')return `<line x1="270" y1="44" x2="730" y2="44" stroke="#ffc83d" stroke-width="4" stroke-dasharray="6 8" class="cm-flow"/><text x="500" y="160" class="cm-t" text-anchor="middle">la vue, de tour en tour (lunettes)</text>`;
+  if(t==='wire')return `<path d="M260 150C380 190 620 110 740 150" fill="none" stroke="#1d2040" stroke-width="5"/><path d="M260 150C380 190 620 110 740 150" fill="none" stroke="#ffc83d" stroke-width="5" class="cm-flow"/><text x="500" y="184" class="cm-t" text-anchor="middle">un fil : signal électrique</text>`;
+  if(t==='radio')return [0,1,2].map(k=>`<path d="M${310+k*120} 50q30 50 0 100" fill="none" stroke="#e83e67" stroke-width="4" stroke-linecap="round" class="cm-wave" style="animation-delay:${k*.4}s"/>`).join('')+`<text x="500" y="184" class="cm-t" text-anchor="middle" fill="#e83e67">ondes radio, dans un seul sens</text>`;
+  return `<path d="M260 150H740" stroke="#e83e67" stroke-width="6"/><path d="M260 150H740" stroke="#fff" stroke-width="3" class="cm-flow"/>${[380,500,620].map(x=>`<circle cx="${x}" cy="150" r="10" fill="#fff" stroke="#5b5bf6" stroke-width="4"/>`).join('')}<text x="500" y="184" class="cm-t" text-anchor="middle">Internet : fibres et routeurs</text>`};
+$('#hpCards').onclick=e=>{const b=e.target.closest('.hp-card');if(!b)return;b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true');
+  b.dataset.seen=1;if(document.querySelectorAll('.hp-card[data-seen]').length===3){$('#hpQuote').hidden=false;$('#hpRet').hidden=false}};
+const drawCom=i=>{const c=COM[i],v=CMV[i];const box=(l,val,k)=>`<div class="fbox f${k}"><small>${l}</small><b>${esc(val)}</b></div>`;
+  const bub=(txt,col,cls)=>`<g class="${cls}" style="--d:${cls==='cm-go'?380:380}px"><rect x="-56" y="-20" width="112" height="40" rx="20" fill="${col}"/><text y="6" class="cm-b" text-anchor="middle">${esc(txt)}</text></g>`;
+  $('#comScene').innerHTML=`<svg viewBox="0 0 1000 200" role="img" aria-label="${esc(c[0])} : ${esc(c[1])} envoie un message à ${esc(c[4])}"><defs><linearGradient id="cmSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#dbe4ff"/><stop offset="1" stop-color="#fdeaf2"/></linearGradient></defs><rect width="1000" height="200" fill="url(#cmSky)"/>
+   ${cmChan(v.ch)}${cmIcon(v.e,150,'#e83e67')}${cmIcon(v.r,850,'#10b38a')}
+   <text x="150" y="182" class="cm-t" text-anchor="middle" fill="#e83e67">Émetteur</text><text x="850" y="182" class="cm-t" text-anchor="middle" fill="#0c8f6e">Récepteur</text>
+   <g transform="translate(310 100)">${bub(v.msg,'#7c4dff','cm-go')}</g>
+   ${c[5]?`<g transform="translate(690 100)">${bub(v.rep,'#10b38a','cm-back')}</g>`:`<g class="cm-no"><circle cx="720" cy="40" r="20" fill="#e83e67"/><path d="M710 30l20 20M730 30l-20 20" stroke="#fff" stroke-width="5" stroke-linecap="round"/></g><text x="690" y="46" class="cm-t" text-anchor="end" fill="#e83e67">pas de réponse</text>`}</svg>`;
+  $('#comFlow').innerHTML=box('Émetteur',c[1],0)+'<span class="arr" aria-hidden="true">→</span>'+box('Message et code',c[2],1)+'<span class="arr" aria-hidden="true">→</span>'+box('Canal',c[3],2)+'<span class="arr" aria-hidden="true">→</span>'+box('Récepteur',c[4],3)+
   `<div class="ret ${c[5]?'':'no'}">${c[5]?'← Le récepteur peut répondre':'← Le récepteur ne peut pas répondre'}</div>`;
   $('#comRes').className='res '+(c[5]?'ok':'ko');$('#comRes').textContent=c[5]?"C'est de la communication : l'échange va dans les deux sens.":"C'est de l'information (une diffusion) : l'échange ne va que dans un sens."};
 $('#comEx').onclick=e=>{const b=e.target.closest('[data-i]');if(!b)return;document.querySelectorAll('#comEx .chip').forEach(x=>x.setAttribute('aria-pressed',x===b));drawCom(+b.dataset.i)};
@@ -1180,27 +1362,45 @@ $('#arpaGo').onclick=()=>{if(arpaRun)return;arpaRun=true;const [x1,y1]=AN.UCLA,[
   requestAnimationFrame(frame)};
 
 /* 3. services */
-const SVC=[['Le Web',"Des pages reliées par des liens, qu'on lit avec un navigateur. Proposé en 1989 au CERN, lancé en 1991."],
- ['Le courrier électronique',"Des messages envoyés à une adresse avec @. Il existait dès 1971, vingt ans avant le Web : ce n'est donc pas le Web !"],
- ['La messagerie instantanée',"Des messages en direct, par une application, sans passer par une page web."],
- ['Les jeux en ligne',"Les consoles et les ordinateurs s'envoient les actions des joueurs par Internet."],
- ['La visioconférence',"Le son et l'image sont découpés en paquets qui circulent presque en temps réel."]];
-$('#svc').innerHTML=SVC.map((v,i)=>`<button class="chip ${i===0?'web':''}" data-i="${i}" aria-pressed="false">${v[0]}</button>`).join('');
-$('#svc').onclick=e=>{const b=e.target.closest('[data-i]');if(!b)return;document.querySelectorAll('#svc .chip').forEach(x=>x.setAttribute('aria-pressed',x===b));const v=SVC[b.dataset.i];
-  $('#svcTxt').className='res ok';$('#svcTxt').textContent=v[0]+' : '+v[1]+' Comme les autres services, il utilise Internet.'};
+const SVC=[['Le Web',"Des pages reliées par des liens, qu'on lit avec un navigateur. Proposé en 1989 au CERN, lancé en 1991.",'#e83e67','www'],
+ ['Le courrier électronique',"Des messages envoyés à une adresse avec @. Il existait dès 1971, vingt ans avant le Web : ce n'est donc pas le Web !",'#ff7a59','@'],
+ ['La messagerie instantanée',"Des messages en direct, par une application, sans passer par une page web.",'#10b38a','…'],
+ ['Les jeux en ligne',"Les consoles et les ordinateurs s'envoient les actions des joueurs par Internet.",'#7c4dff','★'],
+ ['La visioconférence',"Le son et l'image sont découpés en paquets qui circulent presque en temps réel.",'#2b8cff','▶']];
+const SVCS=['Web','E-mail','Messagerie','Jeu','Visio'];
+$('#svc').innerHTML=SVC.map((v,i)=>`<button class="chip" style="--c:${v[2]}" data-i="${i}" aria-pressed="false"><i>${v[3]}</i>${v[0]}</button>`).join('');
+$('#svc').onclick=e=>{const b=e.target.closest('[data-i]');if(!b)return;document.querySelectorAll('#svc .chip').forEach(x=>x.setAttribute('aria-pressed',x===b));const k=+b.dataset.i,v=SVC[k];
+  const car=$('#iwCar');$('#iwBody').setAttribute('fill',v[2]);$('#iwCarT').textContent=SVCS[k];$('#iwCarI').textContent=v[3];car.classList.remove('go');void car.getBoundingClientRect();car.classList.add('go');
+  const t=$('#svcTxt');t.style.setProperty('--c',v[2]);t.innerHTML=`<b>${v[0]}</b> : ${v[1]} ${k===0?'<br>Le Web est <b>un service parmi d\'autres</b> : il roule sur Internet, il n\'est pas Internet.':'Comme le Web, il utilise Internet.'}`};
 
 /* 4. réseaux */
 const NN={pc:[80,95,'Ordinateur'],tel:[80,180,'Téléphone'],con:[80,265,'Console'],box:[180,180,'Box'],fa:[290,105,'FAI 1'],fb:[390,255,'FAI 2'],rl:[500,180,'Routeur'],p1:[600,95,'PC 1'],p2:[600,180,'PC 2'],p3:[600,265,'PC 3']};
 const NE=[['pc','box',1],['tel','box',1],['con','box',1],['box','fa'],['fa','fb','d'],['fb','rl'],['rl','p1'],['rl','p2'],['rl','p3']];
-const drawNet=(ex='',under='')=>{let s=`<rect x="14" y="30" width="215" height="300" rx="18" fill="none" stroke="#5b5bf6" stroke-width="3" stroke-dasharray="8 6"/><text x="24" y="22" font-size="16" font-weight="800" fill="#5b5bf6">Réseau local : la maison</text>
-  <rect x="450" y="30" width="215" height="300" rx="18" fill="none" stroke="#5b5bf6" stroke-width="3" stroke-dasharray="8 6"/><text x="460" y="22" font-size="16" font-weight="800" fill="#5b5bf6">Réseau local : le lycée</text>`;
+const NIC={
+ pc:(c)=>`<rect x="-24" y="-18" width="48" height="32" rx="4" fill="#1d2040"/><rect x="-20" y="-14" width="40" height="24" rx="2" fill="${c}"/><path d="M-8 14h16l4 8h-24z" fill="#5c607a"/>`,
+ tel:(c)=>`<rect x="-13" y="-22" width="26" height="44" rx="6" fill="#1d2040"/><rect x="-10" y="-17" width="20" height="32" rx="2" fill="${c}"/>`,
+ con:(c)=>`<path d="M-26-6q0-12 12-12h28q12 0 12 12l4 18q2 10-8 10-6 0-10-8h-24q-4 8-10 8-10 0-8-10z" fill="${c}"/><circle cx="-12" cy="0" r="4" fill="#fff"/><circle cx="14" cy="-3" r="3" fill="#fff"/><circle cx="20" cy="3" r="3" fill="#fff"/>`,
+ box:()=>`<path d="M-18-16v-12M18-16v-12" stroke="#1d2040" stroke-width="4" stroke-linecap="round"/><rect x="-32" y="-16" width="64" height="30" rx="8" fill="#fff" stroke="#1d2040" stroke-width="3"/><circle cx="-18" cy="-1" r="3.5" fill="#10b38a"/><circle cx="-6" cy="-1" r="3.5" fill="#10b38a"/><circle cx="6" cy="-1" r="3.5" fill="#ffc83d"/>`,
+ fai:(c)=>`<path d="M-34 14h68a14 14 0 0 0 0-28 20 20 0 0 0-38-8 16 16 0 0 0-30 8 14 14 0 0 0 0 28z" fill="${c}" transform="translate(0 4)"/>`,
+ rt:()=>`<circle r="22" fill="#5b5bf6"/><path d="M-12-4h18l-5-6M12 4h-18l5 6" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>`};
+const NST={pc:['pc','#ff7a59'],tel:['tel','#ffc83d'],con:['con','#e83e67'],box:['box'],fa:['fai','#7c4dff'],fb:['fai','#2b8cff'],rl:['rt'],p1:['pc','#2bc7c0'],p2:['pc','#10b38a'],p3:['pc','#2bc7c0']};
+const drawNet=(ex='',under='')=>{let s=`<defs><linearGradient id="nzH" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe7d6"/><stop offset="1" stop-color="#ffd2c2"/></linearGradient><linearGradient id="nzL" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d6f6ee"/><stop offset="1" stop-color="#bfeee2"/></linearGradient><linearGradient id="nzI" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e3e6ff"/><stop offset="1" stop-color="#f1e4ff"/></linearGradient></defs>
+  <rect x="0" y="0" width="680" height="385" rx="18" fill="url(#nzI)"/>
+  <rect x="14" y="34" width="215" height="296" rx="18" fill="url(#nzH)"/><path d="M24 28l18-16 18 16" fill="#e83e67"/><rect x="29" y="26" width="26" height="16" fill="#ff7a59"/><text x="68" y="28" font-size="17" font-weight="900" fill="#c2410c">La maison</text>
+  <rect x="450" y="34" width="215" height="296" rx="18" fill="url(#nzL)"/><path d="M460 30h28v-14l-14-8-14 8z" fill="#0c8f6e"/><text x="496" y="28" font-size="17" font-weight="900" fill="#0c7f6a">Le lycée</text>
+  <text x="340" y="56" text-anchor="middle" font-size="16" font-weight="900" fill="#5b5bf6">INTERNET</text>`;
   s+=under;
-  NE.forEach(([a,b,k])=>{const [x1,y1]=NN[a],[x2,y2]=NN[b];s+=`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${k==='d'?'#e83e67':'currentColor'}" stroke-width="${k==='d'?8:3}" ${k===1?'stroke-dasharray="4 6"':''} opacity="${k==='d'?1:.55}"/>`});
-  s+=`<text x="356" y="160" font-size="15" font-weight="800" fill="#e83e67">Dorsale</text>`;
-  s+=`<text x="128" y="250" font-size="13" fill="currentColor" opacity=".7">Wi-Fi</text><text x="340" y="355" text-anchor="middle" font-size="13" fill="currentColor" opacity=".8">FAI = fournisseur d'accès</text><text x="340" y="373" text-anchor="middle" font-size="13" fill="currentColor" opacity=".8">(Orange, Free, SFR…)</text>`;
-  Object.entries(NN).forEach(([k,[x,y,l]])=>{const big=k==='box'||k==='fa'||k==='fb'||k==='rl';const w=big?76:84,h=big?40:34;
-    s+=`<rect x="${x-w/2}" y="${y-h/2}" width="${w}" height="${h}" rx="${big?20:8}" fill="${big?'#1d2040':'var(--bg)'}" stroke="#1d2040" stroke-width="2"/><text x="${x}" y="${y+5}" text-anchor="middle" font-size="15" font-weight="700" fill="${big?'#fff':'currentColor'}">${l}</text>`});
-  $('#netSvg').style.color='var(--ink)';$('#netSvg').innerHTML=s+ex};
+  NE.forEach(([a,b,k])=>{const [x1,y1]=NN[a],[x2,y2]=NN[b];
+    s+=k==='d'?`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#e83e67" stroke-width="10" stroke-linecap="round"/><line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#fff" stroke-width="3" stroke-dasharray="10 10" class="cm-flow"/>`
+     :k===1?`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#c99700" stroke-width="3.5" stroke-dasharray="3 7" stroke-linecap="round"/>`
+     :`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#e83e67" stroke-width="4" opacity=".75"/>`});
+  s+=`<text x="372" y="168" font-size="16" font-weight="900" fill="#e83e67">Dorsale</text><text x="372" y="186" font-size="13" font-weight="700" fill="#e83e67">(fibre)</text>`;
+  s+=`<text x="132" y="244" font-size="14" font-weight="800" fill="#b88700">Wi-Fi</text><text x="340" y="358" text-anchor="middle" font-size="14" font-weight="700" fill="#4b4f6e">FAI = fournisseur d'accès à Internet</text><text x="340" y="376" text-anchor="middle" font-size="14" font-weight="700" fill="#4b4f6e">(Orange, Free, SFR, Bouygues…)</text>`;
+  Object.entries(NN).forEach(([k,[x,y,l]])=>{const [t,c]=NST[k];const below=t==='rt'||t==='box'?30:t==='fai'?36:32;
+    s+=`<g transform="translate(${x} ${y})">${NIC[t](c)}</g>`;
+    if(t==='fai')s+=`<text x="${x}" y="${y+9}" text-anchor="middle" font-size="15" font-weight="900" fill="#fff">${l}</text>`;
+    else s+=`<text x="${x}" y="${y+below+6}" text-anchor="middle" font-size="15" font-weight="800" fill="#1d2040">${l}</text>`});
+  $('#netSvg').innerHTML=s+ex};
 drawNet();
 const HOPS=[
  {k:'pc',z:'Réseau local de la maison',t:"Ton ordinateur découpe le message en paquets. Sur chaque paquet, il écrit l'adresse IP de destination : celle du PC 2 du lycée."},
@@ -1212,18 +1412,18 @@ const HOPS=[
 let hop=-1,hopBusy=false,hopAuto=null,hopIv=null;
 const pkG=(x,y)=>`<g id="npk" transform="translate(${x} ${y-34})"><rect x="-17" y="-12" width="34" height="24" rx="5" fill="#ffcf33" stroke="#1d2040" stroke-width="2.5"/><path d="M-11 -6 L0 3 L11 -6" fill="none" stroke="#1d2040" stroke-width="2"/></g>`;
 const trail=n=>{if(n<1)return'';const d='M'+HOPS.slice(0,n+1).map(h=>NN[h.k][0]+' '+NN[h.k][1]).join(' L');return `<path d="${d}" fill="none" stroke="#ffcf33" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" opacity=".75"/>`};
-const ring=k=>`<rect x="${NN[k][0]-46}" y="${NN[k][1]-28}" width="92" height="56" rx="16" fill="none" stroke="#e83e67" stroke-width="3"/>`;
+const ring=k=>`<circle cx="${NN[k][0]}" cy="${NN[k][1]}" r="36" fill="#ffc83d" opacity=".45"><animate attributeName="r" values="30;40;30" dur="1.4s" repeatCount="indefinite"/></circle>`;
 const showHop=()=>{const h=HOPS[hop];$('#netTxt').innerHTML=`<span class="hopn">Étape ${hop+1} / ${HOPS.length}</span><b>${h.z}</b>${h.t}`;
   $('#netNext').textContent=hop===HOPS.length-1?'Recommencer':'Étape suivante';$('#netDots').innerHTML=HOPS.map((x,i)=>`<i class="${i<=hop?'on':''}"></i>`).join('')};
 const goHop=()=>{if(hopBusy)return;
   if(hop===HOPS.length-1){hop=-1}
-  if(hop<0){hop=0;const [x,y]=NN.pc;drawNet(ring('pc')+pkG(x,y));showHop();return}
+  if(hop<0){hop=0;const [x,y]=NN.pc;drawNet(pkG(x,y),ring('pc'));showHop();return}
   const from=NN[HOPS[hop].k],to=NN[HOPS[hop+1].k];hop++;hopBusy=true;
-  drawNet(ring(HOPS[hop].k)+pkG(from[0],from[1]),trail(hop-1));
+  drawNet(pkG(from[0],from[1]),trail(hop-1)+ring(HOPS[hop].k));
   const dur=reduce?1:2600;const t0=performance.now();
   const step=()=>{let p=Math.min((performance.now()-t0)/dur,1);const e=p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2;
     const x=from[0]+(to[0]-from[0])*e,y=from[1]+(to[1]-from[1])*e;const g=document.getElementById('npk');if(g)g.setAttribute('transform',`translate(${x} ${y-34})`);
-    if(p>=1){clearInterval(hopIv);drawNet(ring(HOPS[hop].k)+pkG(to[0],to[1]),trail(hop));hopBusy=false;showHop();
+    if(p>=1){clearInterval(hopIv);drawNet(pkG(to[0],to[1]),trail(hop)+ring(HOPS[hop].k));hopBusy=false;showHop();
       if(hopAuto&&hop===HOPS.length-1){clearInterval(hopAuto);hopAuto=null;$('#netAuto').textContent='Lecture automatique'}}};
   hopIv=setInterval(step,16)};
 $('#netNext').onclick=()=>{if(hopAuto){clearInterval(hopAuto);hopAuto=null;$('#netAuto').textContent='Lecture automatique'}goHop()};
@@ -1231,6 +1431,46 @@ $('#netAuto').onclick=()=>{if(hopAuto){clearInterval(hopAuto);hopAuto=null;$('#n
   if(hop===HOPS.length-1)hop=-1;if(hop<0)goHop();$('#netAuto').textContent='Pause';hopAuto=setInterval(()=>{if(!hopBusy)goHop()},7000)};
 
 /* 5. le trajet */
+
+
+/* 5b. devine les chiffres */
+const GS=[{q:"Quelle part du trafic Internet entre les continents passe par les câbles sous-marins ?",v:98,lab:'97 à 99 %',c:'#2b4cd8',ex:"Presque tout ! Les satellites transportent moins de 1 % : ils servent surtout aux bateaux, aux avions et aux zones isolées."},
+ {q:"Sur un smartphone, quelle part des données passe par le Wi-Fi plutôt que par la 4G/5G ?",v:85,lab:'80 à 90 %',c:'#10b38a',ex:"À la maison et au lycée, ton téléphone passe surtout par le Wi-Fi (mesure faite aux États-Unis, 2024)."},
+ {q:"Quelle part du trafic mondial passe par les réseaux fixes (box, fibre), et non par les antennes 4G/5G ?",v:65,lab:'environ 65 %',c:'#e83e67',ex:"Environ deux tiers : les vidéos et les jeux à la maison passent par la box. La 4G/5G fait environ 35 %."}];
+const gsSc=[];
+const gsDraw=()=>{$('#gsBox').innerHTML=GS.map((g,k)=>`<div class="gs-q" style="--gc:${g.c}" data-k="${k}"><h5>${k+1}. ${esc(g.q)}</h5>
+  <div class="gs-row"><input type="range" min="0" max="100" value="50" aria-label="Ta réponse en pourcentage"><span class="gs-g">50 %</span><button class="btn pri gs-ok">Vérifier</button></div>
+  <div class="gs-bar"><i></i><span></span></div><p class="gs-r" aria-live="polite"></p></div>`).join('');$('#gsTot').textContent=''};
+gsDraw();
+$('#gsBox').addEventListener('input',e=>{const r=e.target.closest('input[type=range]');if(r)r.closest('.gs-q').querySelector('.gs-g').textContent=r.value+' %'});
+$('#gsBox').addEventListener('click',e=>{const b=e.target.closest('.gs-ok');if(!b)return;const q=b.closest('.gs-q'),k=+q.dataset.k,g=GS[k],r=q.querySelector('input'),v=+r.value;
+  r.disabled=true;b.disabled=true;const d=Math.abs(v-g.v),st=d<=5?3:d<=15?2:d<=30?1:0;gsSc[k]=st;
+  const bar=q.querySelector('.gs-bar');bar.insertAdjacentHTML('beforeend',`<s style="left:${v}%" title="Ta réponse"></s>`);requestAnimationFrame(()=>{bar.querySelector('i').style.width=g.v+'%'});setTimeout(()=>{bar.querySelector('span').textContent=g.lab},900);
+  q.querySelector('.gs-r').innerHTML=`<span class="gs-st">${'★'.repeat(st)}${'☆'.repeat(3-st)}</span> ${['Loin !','Pas mal.','Proche !','Bravo, en plein dedans !'][st]} Réponse : <b>${g.lab}</b>. ${esc(g.ex)}`;
+  if(gsSc.filter(x=>x!==undefined).length===GS.length){const t=gsSc.reduce((a,b)=>a+b,0);$('#gsTot').innerHTML=`Total : ${t} étoile${t>1?'s':''} sur 9 · <button class="btn" id="gsAgain">Rejouer</button>`}});
+$('#gsTot').addEventListener('click',e=>{if(e.target.id==='gsAgain'){gsSc.length=0;gsDraw()}});
+/* 5c. épluche le câble */
+const PCL=[['Gaine isolante (et armure près des côtes)','#5b606b',"La gaine en polyéthylène protège de l'eau de mer. Près des côtes, on ajoute une armure d'acier : les ancres des bateaux et les chalutiers sont la première cause de coupure.",'Retirer la gaine →'],
+ ['Cuivre','#b87333',"Le cuivre transporte l'électricité qui alimente les répéteurs, placés tous les 50 à 100 km pour relancer la lumière.",'Retirer le cuivre →'],
+ ["Fils d'acier",'#c9cdd6',"Les fils d'acier donnent au câble sa solidité : il doit supporter son propre poids quand on le pose à plusieurs kilomètres de profondeur.","Retirer l'acier →"],
+ ['Tube rempli de gel','#e9b949',"Un tube rempli de gel protège les fibres, qui sont très fragiles.",'Ouvrir le tube →'],
+ ['Fibres optiques','#ff2a3d',"Des fils de verre fins comme un cheveu. Les données y voyagent sous forme de lumière laser, presque à la vitesse de la lumière : c'est par là que passe ta vidéo !",'Recommencer']];
+let pcI=0;
+const pcDraw=()=>{const H=[[52,178],[66,164],[80,150],[96,134],[0,0]];let g='';
+  g+=`<g opacity=".25" fill="#5fa8ff">${[0,1,2,3,4,5,6,7].map(k=>`<circle cx="${60+k*130}" cy="${20+(k%3)*8}" r="2"/>`).join('')}</g>`;
+  const fy=[106,115,124];fy.forEach((y,k)=>{g+=`<line x1="30" y1="${y}" x2="970" y2="${y}" stroke="#ff2a3d" stroke-width="5" stroke-linecap="round"/>`;if(pcI>=4)g+=`<line x1="30" y1="${y}" x2="970" y2="${y}" stroke="#fff6a8" stroke-width="3" class="pc-light" style="animation-delay:${k*.3}s"/>`});
+  [0,1,2,3].forEach(k=>{const [y1,y2]=H[k];g+=`<g class="pc-layer ${k<pcI?'off':''}"><rect x="30" y="${y1}" width="940" height="${y2-y1}" rx="${(y2-y1)/2}" fill="${PCL[k][1]}"/>${k===0?'<rect x="30" y="58" width="940" height="10" rx="5" fill="#fff" opacity=".12"/>':''}${k===2?[...Array(24)].map((_,i)=>`<line x1="${60+i*38}" y1="${y1+4}" x2="${84+i*38}" y2="${y2-4}" stroke="#9aa0ae" stroke-width="3"/>`).join(''):''}</g>`});
+
+  if(pcI>=4)g+=`<text x="500" y="200" text-anchor="middle" font-size="18" font-weight="900" fill="#fff6a8">La lumière file dans les fibres : ~200 000 km par seconde</text>`;
+  g+=`<text x="40" y="30" font-size="15" font-weight="800" fill="#cfe0ff">Couche : ${esc(PCL[Math.min(pcI,4)][0])}</text>`;
+  $('#pcSvg').innerHTML=g;const L=PCL[Math.min(pcI,4)];const t=$('#pcTxt');t.style.setProperty('--c',L[1]==='#c9cdd6'?'#7d8496':L[1]);t.innerHTML=`<b>${esc(L[0])}</b> : ${esc(L[2])}`;
+  $('#pcNext').textContent=L[3];$('#pcDots').innerHTML=PCL.map((x,k)=>`<i class="${k<=pcI?'on':''}"></i>`).join('')};
+pcDraw();
+$('#pcNext').onclick=()=>{if(pcI>=4){pcI=0;pcDraw();return}const lay=document.querySelectorAll('#pcSvg .pc-layer')[pcI];if(lay)lay.classList.add('off');pcI++;setTimeout(pcDraw,reduce?0:700)};
+$('#pcReset').onclick=()=>{pcI=0;pcDraw()};
+/* compteurs animés quand l'écran s'affiche */
+const kcRun=()=>{document.querySelectorAll('#kpiC b').forEach(b=>{const n=+b.dataset.n,pre=b.dataset.p,suf=b.dataset.s||'';let t0=null;const f=()=>{t0=t0||Date.now();const p=Math.min((Date.now()-t0)/1200,1);b.textContent=pre+Math.round(n*(1-Math.pow(1-p,3)))+suf;if(p<1)setTimeout(f,30)};f()})};
+new MutationObserver(()=>{const sl=document.getElementById('kpiC');if(sl&&sl.closest('.slide').classList.contains('on')&&!sl.dataset.done){sl.dataset.done=1;kcRun()}else if(sl&&!sl.closest('.slide').classList.contains('on'))delete sl.dataset.done}).observe(document.getElementById('kpiC').closest('.slide'),{attributes:true,attributeFilter:['class']});
 
 /* 6. TCP/IP */
 const PK=['SALUT !','ON SE VOIT','DEMAIN','AU CDI'];
@@ -1289,7 +1529,7 @@ const WS=[
 let wsI=0;
 const wsDraw=()=>{const st=WS[wsI][2];
   $('#wsSteps').innerHTML=WS.map((w,i)=>`<button class="${i===wsI?'on':''}" data-i="${i}" aria-label="Étape ${i+1}">${i+1}</button>`).join('');
-  $('#wsTxt').innerHTML=`<b>${wsI+1}. ${WS[wsI][0]}</b>${WS[wsI][1]}`;
+  $('#wsTxt').innerHTML=`<span class="wst">${wsI+1}. ${WS[wsI][0]}</span>${WS[wsI][1]}`;
   $('#wsScene').innerHTML=`<div class="wsb ${st===4?'show':''}"><div class="wsbar"><i></i><i></i><i></i><span class="${st===0?'typing':''}">https://www.lumni.fr/video</span></div><div class="wsbody">${st===4?'<div class="wspage"><b>Lumni</b><span></span><span></span><span class="lk">un lien →</span></div>':'<div class="wsempty">'+(st===0?'Page vide…':'Chargement…')+'</div>'}</div><p>Navigateur (client)</p></div>
    <div class="wsmid">${st===1||st===2?`<div class="wsmsg req ${st===2?'go':''}">Requête HTTPS<br><small>« Donne-moi /video »</small></div>`:''}${st===3?'<div class="wsmsg rep go">Réponse : page HTML<br><small>&lt;h1&gt;Lumni&lt;/h1&gt;…</small></div>':''}${st===2?'<div class="wsnet">Internet : paquets, routeurs, fibre</div>':''}</div>
    <div class="wss ${st===3?'busy':''}"><div class="rack"><i></i><i></i><i></i></div><p>Serveur (datacenter)</p></div>`;
@@ -1355,12 +1595,15 @@ const drawWorld=(sel,under='',over='',hide=false)=>{let s=`<defs><linearGradient
  s+=over;if(!hide)/* repères */
  WI.forEach((w,i)=>{const on=i===sel;s+=`<g class="hot" data-i="${i}" role="button" tabindex="0" aria-label="${w.n}"><circle cx="${w.x}" cy="${w.y}" r="${on?22:19}" fill="${on?'#ffcf33':'#e83e67'}" stroke="#fff" stroke-width="3"/><text x="${w.x}" y="${w.y+6}" text-anchor="middle" font-size="18" font-weight="800" fill="${on?'#1d2040':'#fff'}">${i+1}</text></g>`});
  $('#world').innerHTML=s};
-const showW=i=>{if(typeof rStop==='function'){rStop();rh=-1;if(rBusy){clearInterval(rIv);rBusy=false}rCap()}drawWorld(i);const w=WI[i];$('#winfo').innerHTML=`<span class="wn">${i+1}</span><div><h5>${esc(w.t)}</h5><b class="wp">${esc(w.p)}</b><p>${esc(w.d)}</p></div>`;
- document.querySelectorAll('#worldBtns .chip').forEach((b,k)=>b.setAttribute('aria-pressed',k===i))};
+const showW=i=>{window.wCur=i;if(typeof rStop==='function'){rStop();rh=-1;if(rBusy){clearInterval(rIv);rBusy=false}rCap()}drawWorld(i);const w=WI[i];$('#winfo').innerHTML=`<span class="wn">${i+1}</span><div><h5>${esc(w.t)}</h5><b class="wp">${esc(w.p)}</b><p>${esc(w.d)}</p></div>`;
+ document.querySelectorAll('#worldBtns .chip').forEach((b,k)=>b.setAttribute('aria-pressed',k===i));try{syncW2()}catch(e){}};
 $('#worldBtns').innerHTML=WI.map((w,i)=>`<button class="chip" data-i="${i}">${i+1}. ${esc(w.n)}</button>`).join('');
 $('#worldBtns').onclick=e=>{const b=e.target.closest('[data-i]');if(b)showW(+b.dataset.i)};
+const syncW2=()=>{const w2=document.getElementById('world2');if(w2)w2.innerHTML=$('#world').innerHTML.replace(/id="([\w-]+)"/g,'id="$1_b"').replace(/url\(#([\w-]+)\)/g,'url(#$1_b)')};
+$('#world2').onclick=e=>{const g=e.target.closest('.hot');if(g)showW(+g.dataset.i)};
 $('#world').onclick=e=>{const g=e.target.closest('.hot');if(g)showW(+g.dataset.i)};
 $('#world').onkeydown=e=>{const g=e.target.closest('.hot');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();showW(+g.dataset.i)}};
+{const w2s=document.getElementById('world2').closest('.slide');new MutationObserver(()=>{if(w2s.classList.contains('on'))showW(window.wCur||0)}).observe(w2s,{attributes:true,attributeFilter:['class']})}
 {const w=WI[0];$('#winfo').innerHTML=`<span class="wn">1</span><div><h5>${esc(w.t)}</h5><b class="wp">${esc(w.p)}</b><p>${esc(w.d)}</p></div>`}
 /* trajets animés */
 const qpt=(a,c,b,n)=>Array.from({length:n},(_,i)=>{const t=(i+1)/n;return[(1-t)*(1-t)*a[0]+2*(1-t)*t*c[0]+t*t*b[0],(1-t)*(1-t)*a[1]+2*(1-t)*t*c[1]+t*t*b[1]]});
@@ -1417,11 +1660,23 @@ const MANIPS=[['frise','Remettre dans l\'ordre'],['webnet','Internet ou Web ?'],
 const markM=(k,ok)=>{if(store.m[k]!=='ok')store.m[k]=ok?'ok':'done';save();updP()};
 const NQ=VIDS.reduce((s,v)=>s+v.q.length,0);
 const LT=()=>[...document.querySelectorAll('section[data-view=cours] .lesson')];
+/* ===== activités qui font foi de l'avancée ===== */
+const ACTS={'#comEx':'Essaie au moins 3 exemples.','#dragCom':'Place toutes les étiquettes.','#arpaGo':'Envoie le premier message.','#hpCards':'Retourne les 3 cartes.',
+ '#svc':'Clique sur au moins 3 services.','#wsScene':"Va jusqu'à l'étape 5.",'#m_star':'Détruis un ordinateur dans chaque réseau.','#netSvg':"Suis le paquet jusqu'au lycée.",
+ '#rNext':"Fais au moins un trajet jusqu'au bout.",'#tSvg':'Coupe un câble ou lance le scénario réel.','#world2':'Découvre au moins 4 éléments.','#gsBox':'Réponds aux 3 devinettes.',
+ '#pcSvg':"Épluche le câble jusqu'aux fibres.",'#tScene':"Va jusqu'à l'étape 7.",'#dragTcp':'Place toutes les étiquettes.'};
+const slActs=l=>{const sl=[...l.querySelectorAll('.slide')];const r=[];sl.forEach((x,i)=>{const k=Object.keys(ACTS).find(sel=>x.querySelector(sel));if(k)r.push([i,k])});return r};
+const lActsLeft=l=>{const a=(store.c[l.id]||{}).acts||{};return slActs(l).filter(([i])=>!a[i])};
+const lFin=l=>!!(store.c[l.id]||{}).quiz&&!lActsLeft(l).length;
+const lProg=l=>{const c=store.c[l.id]||{},a=c.acts||{},sl=[...l.querySelectorAll('.slide')],act=new Map(slActs(l));let d=0;
+  sl.forEach((x,i)=>{if(x.classList.contains('lq'))d+=c.quiz?1:0;else if(act.has(i))d+=a[i]?1:0;else d+=i<(c.seen||0)?1:0});return d/sl.length};
 const stats=()=>{const qOk=Object.keys(store.q).filter(k=>store.q[k]).length;
-  const mOk=MANIPS.filter(([k])=>store.m[k]==='ok').length;const lOk=LT().filter(l=>(store.c[l.id]||{}).quiz==='ok').length;const nl=LT().length||6;
-  return{qOk,mOk,lOk,nl,pct:Math.round((qOk+mOk+lOk)/(NQ+MANIPS.length+nl)*100)}};
+  const mOk=MANIPS.filter(([k])=>store.m[k]==='ok').length;const lOk=LT().filter(l=>lFin(l)&&(store.c[l.id]||{}).quiz==='ok').length;const nl=LT().length||6;
+  const qDo=Object.keys(store.q).filter(k=>store.q[k]).length+Object.keys(store.w).filter(k=>store.w[k]&&!store.q[k]).length,mDo=MANIPS.filter(([k])=>store.m[k]).length,lDo=LT().filter(lFin).length;
+  const lPart=LT().reduce((a,l)=>a+lProg(l),0);
+  return{qOk,mOk,lOk,nl,qDo,mDo,lDo,pct:Math.round((qDo+mDo+lPart)/(NQ+MANIPS.length+nl)*100)}};
 updP=()=>{const s=stats();$('#pTxt').textContent=`Ma progression : ${s.pct} %`;$('#pBar').style.width=s.pct+'%';
-  $('#pSeg').innerHTML=`<span>${s.qOk}/${NQ} questions</span><span>${s.lOk}/${s.nl} fiches</span><span>${s.mOk}/${MANIPS.length} ateliers</span>`;
+  $('#pSeg').innerHTML=`<span>${s.qDo}/${NQ} questions</span><span>${s.lDo}/${s.nl} fiches</span><span>${s.mDo}/${MANIPS.length} ateliers</span>`;
   if(document.querySelector('section[data-view=bilan].on'))renderBilan();if(typeof drawMT==='function')drawMT();try{renderLock()}catch(e){}document.querySelectorAll('.vprog').forEach(el=>{const vi=+el.dataset.v;const n=VIDS[vi].q.length;const ok=VIDS[vi].q.filter((_,qi)=>store.q[vi+'-'+qi]).length;el.textContent=ok===n?`✓ ${ok}/${n} réussies`:`${ok}/${n} réussies`;el.classList.toggle('full',ok===n)});if(typeof drawTiles==='function')drawTiles()};
 
 /* suivi des questions vidéo : erreurs */
@@ -1431,7 +1686,7 @@ const pring=(pct,col,lbl,sub)=>{const r=44,c=2*Math.PI*r;return `<div class="rin
 const renderBilan=()=>{const s=stats();const L=LT();
   const vidRows=VIDS.map((v,vi)=>{const ids=v.q.map((_,qi)=>vi+'-'+qi);const ok=ids.filter(i=>store.q[i]).length;const ko=ids.filter(i=>store.w[i]&&!store.q[i]).length;const fix=ids.filter(i=>store.w[i]&&store.q[i]).length;
     const st=ok===ids.length?(fix?'fix':'ok'):ko?'ko':ok?'mid':'todo';return {vi,ok,n:ids.length,st,t:v.t}});
-  const lesRows=L.map((l,i)=>{const c=store.c[l.id]||{};const n=l.querySelectorAll('.slide').length;return{id:l.id,t:l.querySelector('h3').textContent.replace(/^\d+/,''),seen:c.seen||0,n,st:c.quiz==='ok'?'ok':c.quiz==='ko'?'ko':c.seen?'mid':'todo'}});
+  const lesRows=L.map((l,i)=>{const c=store.c[l.id]||{};const n=l.querySelectorAll('.slide').length;return{id:l.id,t:l.querySelector('h3').textContent.replace(/^\d+/,''),seen:c.seen||0,n,st:c.quiz==='ko'?'ko':lFin(l)?'ok':c.seen?'mid':'todo'}});
   const manRows=MANIPS.map(([k,t])=>({k,t,st:store.m[k]==='ok'?'ok':store.m[k]==='done'?'mid':'todo'}));
   const lab={ok:'Réussi',fix:'Réussi après erreur',mid:'En cours',ko:'À revoir',todo:'À faire'};
   const pill=st=>`<span class="pill ${st}">${lab[st]}</span>`;
@@ -1487,30 +1742,50 @@ const ICONS=[
  '<svg viewBox="0 0 64 64"><path d="M4 30 Q32 22 60 30 V60 H4Z" fill="rgba(255,255,255,.35)"/><path d="M8 30 Q20 58 32 56 Q46 54 56 30" fill="none" stroke="#ffc83d" stroke-width="4"/><rect x="24" y="6" width="16" height="9" rx="2" fill="#fff"/><rect x="12" y="8" width="10" height="5" fill="#fff"/><rect x="42" y="8" width="10" height="5" fill="#fff"/></svg>',
  '<svg viewBox="0 0 64 64"><rect x="6" y="12" width="22" height="16" rx="3" fill="#fff"/><rect x="36" y="12" width="22" height="16" rx="3" fill="#ffc83d"/><rect x="6" y="36" width="22" height="16" rx="3" fill="#ffc83d"/><rect x="36" y="36" width="22" height="16" rx="3" fill="#fff"/><path d="M10 16 L17 22 L24 16" fill="none" stroke="#5b5bf6" stroke-width="2.5"/></svg>'];
 let curL=null,curS=0;
-const drawTiles=()=>{const T=$('#ctiles');if(!T)return;T.innerHTML=LT().map((l,i)=>{const c=store.c[l.id]||{};const n=l.querySelectorAll('.slide').length;const st=c.quiz==='ok'?'ok':c.quiz==='ko'?'ko':c.seen?'mid':'todo';
-  const lab={ok:'Terminée',ko:'Quiz à refaire',mid:`En cours · ${Math.min(c.seen||0,n)}/${n}`,todo:'À découvrir'}[st];
-  return `<button class="ctile t${i%6}" data-l="${l.id}"><span class="cic">${ICONS[i%6]}</span><span class="cnum">Fiche ${i+1}</span><b>${esc(l.querySelector('h3').textContent.replace(/^\d+/,''))}</b><span class="pill ${st}">${lab}</span><i class="cbar"><i style="width:${Math.min((c.seen||0)/n,1)*100}%"></i></i></button>`}).join('')};
+const drawTiles=()=>{const T=$('#ctiles');if(!T)return;T.innerHTML=LT().map((l,i)=>{const c=store.c[l.id]||{};const n=l.querySelectorAll('.slide').length;const pr=lProg(l),left=lActsLeft(l).length;const st=lFin(l)?(c.quiz==='ko'?'ko':'ok'):c.seen?'mid':'todo';
+  const lab={ok:'Terminée',ko:'Faite · quiz à revoir',mid:`En cours · ${Math.round(pr*100)} %${left?` · ${left} activité${left>1?'s':''} à faire`:''}`,todo:'À découvrir'}[st];
+  return `<button class="ctile t${i%6}" data-l="${l.id}"><span class="cic">${ICONS[i%6]}</span><span class="cnum">Fiche ${i+1}</span><b>${esc(l.querySelector('h3').textContent.replace(/^\d+/,''))}</b><span class="pill ${st}">${lab}</span><i class="cbar"><i style="width:${pr*100}%"></i></i></button>`}).join('')};
 const showS=i=>{const sl=[...curL.querySelectorAll('.slide')];curS=Math.max(0,Math.min(i,sl.length-1));sl.forEach((s,k)=>s.classList.toggle('on',k===curS));
   const c=store.c[curL.id]=store.c[curL.id]||{};c.seen=Math.max(c.seen||0,curS+1);save();updP();
-  $('#lDots').innerHTML=sl.map((s,k)=>`<button class="${k===curS?'on':k<c.seen?'seen':''}" data-s="${k}" aria-label="Écran ${k+1}"></button>`).join('');
+  const am=new Map(slActs(curL)),ad=c.acts||{};$('#lDots').innerHTML=sl.map((s,k)=>{const isA=am.has(k);const cl=k===curS?'on':isA?(ad[k]?'adone':(k<c.seen?'ato':'')):(k<c.seen?'seen':'');return `<button class="${cl}${isA?' isact':''}" data-s="${k}" aria-label="Écran ${k+1}${isA?(ad[k]?', activité faite':', activité à faire'):''}"></button>`}).join('');actBadge();
   $('#lCount').textContent=`Écran ${curS+1} / ${sl.length}`;$('#lPrev').disabled=curS===0;
-  $('#lNext').textContent=curS===sl.length-1?'Terminer la fiche':'Suivant';
+  $('#lNext').disabled=false;updNav();
   const box=$('#lview');box.scrollIntoView({block:'start',behavior:reduce?'auto':'smooth'})};
 const openL=id=>{if(location.hash!=='#cours')location.hash='cours';const l=document.getElementById(id);if(!l)return;LT().forEach(x=>x.classList.toggle('open',x===l));curL=l;
-  $('#ctiles').hidden=true;$('#ctop').hidden=true;$('#lview').hidden=false;$('#lTitle').textContent=l.querySelector('h3').textContent.replace(/^\d+/,'');$('#lNum').textContent='Fiche '+(LT().indexOf(l)+1);showS(0)};
-const closeL=()=>{LT().forEach(x=>x.classList.remove('open'));curL=null;$('#lview').hidden=true;$('#ctiles').hidden=false;$('#ctop').hidden=false;drawTiles()};
+  $('#ctiles').hidden=true;$('#ctop').hidden=true;$('#cnext').hidden=true;$('#lview').hidden=false;$('#lTitle').textContent=l.querySelector('h3').textContent.replace(/^\d+/,'');$('#lNum').textContent='Fiche '+(LT().indexOf(l)+1);showS(0)};
+const nextL=()=>{const A=LT(),i=curL?A.indexOf(curL):-1;for(let k=1;k<=A.length;k++){const l=A[(i+k)%A.length];if(!lFin(l)&&l!==curL)return l}return null};
+const allL=()=>LT().every(lFin);
+const goManip=()=>{closeL();location.hash='manip';scrollTo({top:document.querySelector('nav')?document.querySelector('nav').offsetTop:0,behavior:'smooth'})};
+const updNav=()=>{if(!curL)return;const n=curL.querySelectorAll('.slide').length,last=curS===n-1,done=!!(store.c[curL.id]||{}).quiz,nx=$('#lNext'),bk=$('#lBack');
+  bk.classList.toggle('flash',last);
+  nx.classList.toggle('flash',last&&done);
+  if(!last){nx.textContent='Suivant';return}
+  if(!done){nx.textContent='Réponds au quiz ↑';nx.disabled=true;return}
+  const miss=lActsLeft(curL);if(miss.length){nx.disabled=false;nx.classList.add('flash');nx.textContent='Finir les activités ↺';
+    const box=curL.querySelector('.slide.lq .lqnext');if(box)box.innerHTML=`<div class="actmiss"><b>Encore ${miss.length} activité${miss.length>1?'s':''} à faire dans cette fiche :</b>${miss.map(([i,k])=>`<button class="btn" data-gos="${i}">Écran ${i+1} : ${esc(ACTS[k])}</button>`).join('')}</div>`;return}
+  nx.disabled=false;const nl=nextL();nx.textContent=allL()?'Passer aux Manipulations →':nl?'Fiche suivante : '+(LT().indexOf(nl)+1)+' →':'Retour aux fiches';
+  const box=curL.querySelector('.slide.lq .lqnext');if(box){box.innerHTML=allL()?'<p class="res ok" style="margin:0">Bravo, les 6 fiches sont faites !</p><button class="btn flash" data-nav="manip">Passer aux Manipulations →</button><button class="btn" data-nav="back">Revoir les fiches</button>':(nl?`<button class="btn flash" data-nav="next">Fiche suivante : ${esc(nl.querySelector('h3').textContent.replace(/^\d+/,''))} →</button>`:'')+'<button class="btn" data-nav="back">← Toutes les fiches</button>'}};
+const drawNext=()=>{const b=$('#cnext');if(!b)return;const A=LT();const started=A.some(l=>(store.c[l.id]||{}).seen);
+  if(allL()){b.hidden=false;b.innerHTML='<p>Les 6 fiches sont faites. Étape suivante : les ateliers de manipulation !</p><button class="btn flash" data-nav="manip">Passer aux Manipulations →</button>';return}
+  const nl=A.find(l=>(store.c[l.id]||{}).seen&&!lFin(l))||A.find(l=>!lFin(l));
+  if(!started){b.hidden=true;return}
+  b.hidden=false;b.innerHTML=`<p>${(k=>k+(k>1?' fiches faites':' fiche faite'))(A.filter(lFin).length)} sur 6. Continue avec la fiche ${A.indexOf(nl)+1} : ${esc(nl.querySelector('h3').textContent.replace(/^\d+/,''))}.</p><button class="btn flash" data-l2="${nl.id}">Continuer →</button>`};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-nav],[data-l2]');if(!b)return;
+  if(b.dataset.l2){openL(b.dataset.l2);return}
+  const v=b.dataset.nav;if(v==='manip')goManip();else if(v==='back')closeL();else if(v==='next'){const nl=nextL();if(nl)openL(nl.id)}});
+const closeL=()=>{LT().forEach(x=>x.classList.remove('open'));curL=null;$('#lview').hidden=true;$('#ctiles').hidden=false;$('#ctop').hidden=false;drawTiles();drawNext()};
 $('#ctiles').onclick=e=>{const t=e.target.closest('[data-l]');if(t)openL(t.dataset.l)};
 $('#lBack').onclick=closeL;$('#lPrev').onclick=()=>showS(curS-1);
-$('#lNext').onclick=()=>{const n=curL.querySelectorAll('.slide').length;if(curS<n-1)showS(curS+1);else closeL()};
+$('#lNext').onclick=()=>{const n=curL.querySelectorAll('.slide').length;if(curS<n-1)showS(curS+1);else if(lActsLeft(curL).length)showS(lActsLeft(curL)[0][0]);else if(allL())goManip();else{const nl=nextL();nl?openL(nl.id):closeL()}};
 $('#lDots').onclick=e=>{const b=e.target.closest('[data-s]');if(b)showS(+b.dataset.s)};
 document.addEventListener('keydown',e=>{if(!curL||$('#lview').hidden||/INPUT|TEXTAREA/.test(document.activeElement.tagName))return;if(e.key==='ArrowRight')$('#lNext').click();if(e.key==='ArrowLeft'&&curS>0)showS(curS-1)});
 /* mini-quiz de fin de fiche */
 document.querySelectorAll('.slide.lq').forEach(sl=>{const id=sl.dataset.l;const Q=LQ[id];let ans=0,good=0;
-  sl.innerHTML=`<div class="lqhead"><b>Vérifie que tu as compris</b><span class="note">2 questions. Ta réponse compte pour ta progression.</span></div>`+Q.map((q,qi)=>`<div class="q" data-qi="${qi}"><p>${esc(q[0])}</p><div class="opts">${shuffle(q[1].map((o,i)=>i)).map(i=>`<button class="opt" data-c="${i===0?1:0}">${esc(q[1][i])}</button>`).join('')}</div></div>`).join('')+`<p class="res" id="lqr_${id}"></p>`;
+  sl.innerHTML=`<div class="lqhead"><b>Vérifie que tu as compris</b><span class="note">2 questions. Ta réponse compte pour ta progression.</span></div>`+Q.map((q,qi)=>`<div class="q" data-qi="${qi}"><p>${esc(q[0])}</p><div class="opts">${shuffle(q[1].map((o,i)=>i)).map(i=>`<button class="opt" data-c="${i===0?1:0}">${esc(q[1][i])}</button>`).join('')}</div></div>`).join('')+`<p class="res" id="lqr_${id}"></p><div class="lqnext"></div>`;
   sl.addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b)return;const q=b.closest('.q');if(q.dataset.done)return;q.dataset.done=1;const ok=b.dataset.c==='1';
     q.querySelectorAll('.opt').forEach(o=>{if(o.dataset.c==='1')o.classList.add('good')});if(!ok)b.classList.add('bad');ans++;if(ok)good++;
     if(ans===Q.length){const c=store.c[id]=store.c[id]||{};const r=good===Q.length?'ok':'ko';if(c.quiz!=='ok')c.quiz=r;save();updP();
-      const el=$('#lqr_'+id);el.className='res '+(r==='ok'?'ok':'ko');el.textContent=r==='ok'?'2 sur 2 : fiche réussie !':`${good} sur 2. Relis les écrans précédents, puis rouvre la fiche pour refaire le quiz.`}})});
+      const el=$('#lqr_'+id);el.className='res '+(r==='ok'?'ok':'ko');el.textContent=r==='ok'?'2 sur 2 : quiz réussi !':`${good} sur 2. Relis les écrans précédents : la fiche compte comme faite, mais pense à la revoir.`;updNav()}})});
 /* activités à glisser */
 makeDrag($('#dragCom'),{title:"Léa appelle Sam au téléphone.",help:"Glisse chaque étiquette sur la bonne case (ou clique sur l'étiquette, puis sur la case).",end:"Émetteur, code, canal, récepteur : c'est le schéma de toute communication.",
   items:[{k:'e',t:'Émetteur'},{k:'c',t:'Message et code'},{k:'k',t:'Canal'},{k:'r',t:'Récepteur'}],
@@ -1518,10 +1793,30 @@ makeDrag($('#dragCom'),{title:"Léa appelle Sam au téléphone.",help:"Glisse ch
 makeDrag($('#dragTcp'),{title:"Qui fait quoi ?",help:"Glisse IP, TCP ou Routeur sur chaque action.",end:"IP adresse, les routeurs aiguillent, TCP contrôle.",cls:'five',
   items:[{k:'ip',t:'IP'},{k:'tcp',t:'TCP'},{k:'tcp',t:'TCP'},{k:'tcp',t:'TCP'},{k:'rt',t:'Routeur'}],
   zones:[{k:'tcp',t:'Découpe le message et numérote les paquets'},{k:'ip',t:"Écrit l'adresse du destinataire sur chaque paquet"},{k:'rt',t:'Choisit le chemin à chaque carrefour'},{k:'tcp',t:'Redemande un paquet perdu'},{k:'tcp',t:'Remet les paquets dans l\'ordre'}]});
-drawTiles();updP();
+/* suivi des interactions */
+const TK={com:new Set(),svc:new Set(),w2:new Set(),arpa:0,ms:0,mw:0,tg:0};
+document.addEventListener('click',e=>{const t=e.target;let b;
+  if((b=t.closest('#comEx [data-i]')))TK.com.add(b.dataset.i);
+  if((b=t.closest('#svc [data-i]')))TK.svc.add(b.dataset.i);
+  if((b=t.closest('#world2 .hot, #worldBtns [data-i]')))TK.w2.add(b.dataset.i);
+  if(t.closest('#arpaGo'))TK.arpa=1;if(t.closest('#m_star .mnode'))TK.ms=1;if(t.closest('#m_web .mnode'))TK.mw=1;if(t.closest('#tSvg .tcab, #tScen'))TK.tg=1;
+  const g=t.closest('[data-gos]');if(g&&curL)showS(+g.dataset.gos);
+  setTimeout(actCheck,80)},true);
+const dragFull=sel=>{const el=document.querySelector(sel);const z=el?el.querySelectorAll('.dzone'):[];return z.length&&[...z].every(x=>x.classList.contains('full'))};
+const ACHK={'#comEx':()=>TK.com.size>=3,'#dragCom':()=>dragFull('#dragCom'),'#arpaGo':()=>TK.arpa,'#hpCards':()=>document.querySelectorAll('.hp-card[data-seen]').length>=3,
+ '#svc':()=>TK.svc.size>=3,'#wsScene':()=>wsI===WS.length-1,'#m_star':()=>TK.ms&&TK.mw,'#netSvg':()=>hop===HOPS.length-1,'#rNext':()=>rh===ROUTES[rt].s.length-1&&!rBusy,
+ '#tSvg':()=>TK.tg,'#world2':()=>TK.w2.size>=4,'#gsBox':()=>gsSc.filter(x=>x!==undefined).length>=GS.length,'#pcSvg':()=>pcI>=4,'#tScene':()=>ts===TS.length-1,'#dragTcp':()=>dragFull('#dragTcp')};
+const actBadge=()=>{if(!curL)return;const ad=(store.c[curL.id]||{}).acts||{};slActs(curL).forEach(([i,k])=>{const sl=curL.querySelectorAll('.slide')[i];let b=sl.querySelector(':scope > .actb');
+  if(!b){b=document.createElement('div');b.className='actb';sl.prepend(b)}b.classList.toggle('ok',!!ad[i]);b.innerHTML=ad[i]?'<span>✓</span> Activité faite : elle compte dans ta progression.':`<span>!</span> <b>Activité :</b> ${esc(ACTS[k])} <i>Elle compte dans ta progression.</i>`})};
+const actCheck=()=>{if(!curL||$('#lview').hidden)return;const c=store.c[curL.id]=store.c[curL.id]||{};c.acts=c.acts||{};let ch=false;
+  slActs(curL).forEach(([i,k])=>{if(!c.acts[i]){let ok=false;try{ok=ACHK[k]()}catch(e){}if(ok){c.acts[i]=1;ch=true}}});
+  if(ch){save();updP();const sl=[...curL.querySelectorAll('.slide')];const am=new Map(slActs(curL));$('#lDots').querySelectorAll('button').forEach((b,k)=>{if(am.has(k)&&c.acts[k]){b.classList.remove('ato');if(k!==curS)b.classList.add('adone')}});actBadge();updNav();
+    const bd=curL.querySelectorAll('.slide')[curS].querySelector(':scope > .actb.ok');if(bd){bd.classList.remove('pop');void bd.offsetWidth;bd.classList.add('pop')}}};
+setInterval(actCheck,700);
+drawTiles();drawNext();updP();
 /* ===== fiche verrouillée tant que tout n'est pas fait ===== */
 const doneStats=()=>{const L=LT();const vIds=VIDS.flatMap((v,vi)=>v.q.map((_,qi)=>vi+'-'+qi));
-  const vDone=vIds.filter(i=>store.q[i]||store.w[i]);const lDone=L.filter(l=>(store.c[l.id]||{}).quiz);const mDone=MANIPS.filter(([k])=>store.m[k]);
+  const vDone=vIds.filter(i=>store.q[i]||store.w[i]);const lDone=L.filter(lFin);const mDone=MANIPS.filter(([k])=>store.m[k]);
   const total=vIds.length+L.length+MANIPS.length,done=vDone.length+lDone.length+mDone.length;
   return{vIds,vDone,L,lDone,mDone,total,done,open:done===total}};
 const lockIco='<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="3" fill="currentColor"/><path d="M8 10V7a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2.4"/></svg>';
@@ -1534,12 +1829,12 @@ const renderLock=()=>{const d=doneStats();
   bf&&bf.classList.toggle('locked',!d.open);
   const doc=$('#ficheDoc'),lk=$('#ficheLock');if(!doc||!lk)return;doc.hidden=!d.open;$('#fDl').hidden=!d.open;$('#fPrint').hidden=!d.open;lk.hidden=d.open;
   if(!d.open){const vMiss=VIDS.map((v,vi)=>({vi,n:v.q.filter((_,qi)=>!(store.q[vi+'-'+qi]||store.w[vi+'-'+qi])).length})).filter(x=>x.n);
-    const lMiss=d.L.filter(l=>!(store.c[l.id]||{}).quiz);const mMiss=MANIPS.filter(([k])=>!store.m[k]);
+    const lMiss=d.L.filter(l=>!lFin(l));const mMiss=MANIPS.filter(([k])=>!store.m[k]);
     const row=(ok,lab,cnt,miss)=>`<li class="${ok?'ok':''}"><span class="ck">${ok?'✓':''}</span><div><b>${lab}</b> <span class="mut">${cnt}</span>${miss?`<div class="miss">${miss}</div>`:''}</div></li>`;
     lk.innerHTML=`<div class="lkhead">${lockIco}<div><h2>Ta fiche à retenir est verrouillée</h2><p>Elle se débloque quand tu as fait <b>toutes</b> les activités. Tu n'as pas besoin de tout réussir, mais tout doit être fait.</p></div></div>
      <div class="lkbar"><i style="width:${d.done/d.total*100}%"></i></div><p class="mut" style="text-align:center;margin:6px 0 16px"><b>${d.done}</b> activité${d.done>1?'s':''} faite${d.done>1?'s':''} sur <b>${d.total}</b></p>
      <ul class="lklist">${row(!vMiss.length,'Questions des vidéos',`${d.vDone.length} / ${d.vIds.length}`,vMiss.map(x=>`<a href="#videos" data-gov="${x.vi}">Vidéo ${x.vi+1} (${x.n} question${x.n>1?'s':''})</a>`).join(''))}
-     ${row(!lMiss.length,'Fiches Comprendre, avec leur mini-quiz',`${d.lDone.length} / ${d.L.length}`,lMiss.map(l=>`<a href="#cours" data-gol="${l.id}">${esc(l.querySelector('h3').textContent.replace(/^\d+/,''))}</a>`).join(''))}
+     ${row(!lMiss.length,'Fiches Comprendre : activités et mini-quiz',`${d.lDone.length} / ${d.L.length}`,lMiss.map(l=>`<a href="#cours" data-gol="${l.id}">${esc(l.querySelector('h3').textContent.replace(/^\d+/,''))}</a>`).join(''))}
      ${row(!mMiss.length,'Ateliers de manipulation',`${d.mDone.length} / ${MANIPS.length}`,mMiss.map(([k,t])=>`<a href="#manip" data-gom="${k}">${esc(t)}</a>`).join(''))}</ul>`}};
 
 $('#fPrint').onclick=()=>{try{window.print()}catch(e){}$('#fMsg').textContent="Si rien ne s'ouvre, utilise le bouton « Télécharger la fiche (PDF) »."};
